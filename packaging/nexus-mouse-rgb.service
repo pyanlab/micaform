@@ -1,0 +1,16 @@
+[Unit]
+Description=Micaform — restore saved LIGHTSYNC settings
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+ConditionPathExists=/usr/share/micaform/restore.py
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -Esu /usr/share/micaform/restore.py
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

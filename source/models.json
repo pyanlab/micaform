@@ -1,0 +1,1333 @@
+[
+  {
+    "name": "B100",
+    "file": "photos25/b100-usb-business-mouse.png",
+    "url": "https://www.logitech.com/en-us/business/shop/p/b100-usb-business-mouse",
+    "ids": [],
+    "bounds": [
+      364,
+      122,
+      372,
+      737
+    ]
+  },
+  {
+    "name": "ERGO M575 for Business",
+    "file": "photos25/ergo-m575-for-business.png",
+    "url": "https://www.logitech.com/en-us/shop/p/ergo-m575-for-business",
+    "ids": [],
+    "bounds": [
+      215,
+      64,
+      606,
+      822
+    ]
+  },
+  {
+    "name": "ERGO M575S",
+    "file": "photos25/ergo-m575s-wireless-trackball.png",
+    "url": "https://www.logitech.com/en-us/shop/p/ergo-m575s-wireless-trackball",
+    "ids": [],
+    "bounds": [
+      258,
+      85,
+      576,
+      779
+    ]
+  },
+  {
+    "name": "G102 Prodigy",
+    "file": "photos25/g102-prodigy-gaming-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/g102-prodigy-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      347,
+      0,
+      401,
+      771
+    ]
+  },
+  {
+    "name": "G300s",
+    "file": "photos25/g300s.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g300s/g300s-gallery-1.png",
+    "ids": [],
+    "bounds": [
+      445,
+      0,
+      619,
+      1047
+    ]
+  },
+  {
+    "name": "G302",
+    "file": "photos25/g302.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g302/g302-gallery-1.png",
+    "ids": [
+      "c07f"
+    ],
+    "bounds": [
+      458,
+      0,
+      592,
+      1054
+    ]
+  },
+  {
+    "name": "G303 Shroud Edition",
+    "file": "photos25/g303-shroud-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-sg/shop/p/g303-shroud-wireless-mouse",
+    "ids": [
+      "c097"
+    ],
+    "bounds": [
+      78,
+      173,
+      940,
+      489
+    ]
+  },
+  {
+    "name": "G304 LIGHTSPEED",
+    "file": "photos25/g304-lightspeed-wireless-gaming-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/g304-lightspeed-wireless-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      357,
+      126,
+      387,
+      697
+    ]
+  },
+  {
+    "name": "G304 X SUPERLIGHT",
+    "file": "photos25/g304-x-superlight.png",
+    "url": "https://www.logitech.com/en-in/shop/p/g304-x-superlight",
+    "ids": [],
+    "bounds": [
+      353,
+      122,
+      386,
+      704
+    ]
+  },
+  {
+    "name": "G304X LIGHTSPEED",
+    "file": "photos25/g304x-lightspeed-wireless-gaming-mouse.png",
+    "url": "https://www.logitech.com/en-ph/shop/p/g304x-lightspeed-wireless-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      345,
+      123,
+      403,
+      702
+    ]
+  },
+  {
+    "name": "G305 X SUPERLIGHT",
+    "file": "photos25/g305-x-superlight.png",
+    "url": "https://www.logitech.com/en-eu/shop/p/g305-x-superlight",
+    "ids": [],
+    "bounds": [
+      353,
+      122,
+      386,
+      704
+    ]
+  },
+  {
+    "name": "G309 LIGHTSPEED",
+    "file": "photos25/g309-lightspeed-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g309-lightspeed-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      377,
+      86,
+      346,
+      654
+    ]
+  },
+  {
+    "name": "G402 Hyperion Fury",
+    "file": "photos25/g402-hyperion-fury-fps-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-eu/shop/p/g402-hyperion-fury-fps-gaming-mouse",
+    "ids": [
+      "c07e"
+    ],
+    "bounds": [
+      118,
+      78,
+      886,
+      678
+    ]
+  },
+  {
+    "name": "G403 HERO",
+    "file": "photos25/g403-hero-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g403-hero-gaming-mouse",
+    "ids": [
+      "c08f"
+    ],
+    "bounds": [
+      365,
+      34,
+      380,
+      799
+    ]
+  },
+  {
+    "name": "G403 Prodigy",
+    "file": "photos25/g403-prodigy-wired-gaming-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/g403-prodigy-wired-gaming-mouse",
+    "ids": [
+      "c083"
+    ],
+    "bounds": [
+      230,
+      86,
+      673,
+      700
+    ]
+  },
+  {
+    "name": "G502 LIGHTSPEED",
+    "file": "photos25/g502-lightspeed-wireless-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse",
+    "ids": [
+      "407f",
+      "c08d"
+    ],
+    "bounds": [
+      326,
+      19,
+      449,
+      788
+    ]
+  },
+  {
+    "name": "G502 Proteus Spectrum",
+    "file": "photos25/g502-proteus-spectrum.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g502/g502-gallery-1.png",
+    "ids": [
+      "c332"
+    ],
+    "bounds": [
+      26,
+      150,
+      1319,
+      757
+    ]
+  },
+  {
+    "name": "G502 X PLUS",
+    "file": "photos25/g502-x-plus-wireless-lightforce.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g502-x-plus-wireless-lightforce",
+    "ids": [],
+    "bounds": [
+      315,
+      87,
+      460,
+      774
+    ]
+  },
+  {
+    "name": "G502 X",
+    "file": "photos25/g502-x-wired-lightforce.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g502-x-wired-lightforce",
+    "ids": [
+      "c099"
+    ],
+    "bounds": [
+      347,
+      62,
+      377,
+      679
+    ]
+  },
+  {
+    "name": "G502 X LIGHTSPEED",
+    "file": "photos25/g502-x-wireless-lightforce.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g502-x-wireless-lightforce",
+    "ids": [
+      "c098"
+    ],
+    "bounds": [
+      321,
+      88,
+      459,
+      773
+    ]
+  },
+  {
+    "name": "G600",
+    "file": "photos25/g600.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g600/g600-gallery-1.png",
+    "ids": [
+      "c24a"
+    ],
+    "bounds": [
+      465,
+      14,
+      624,
+      1067
+    ]
+  },
+  {
+    "name": "G602",
+    "file": "photos25/g602.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g602/g602-gallery-1.png",
+    "ids": [
+      "402c"
+    ],
+    "bounds": [
+      395,
+      30,
+      637,
+      1028
+    ]
+  },
+  {
+    "name": "G603",
+    "file": "photos25/g603.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g603/g603-gallery-1.png",
+    "ids": [
+      "406c",
+      "b01c"
+    ],
+    "bounds": [
+      413,
+      13,
+      558,
+      1013
+    ]
+  },
+  {
+    "name": "G604",
+    "file": "photos25/g604.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g604/g604-gallery-1.png",
+    "ids": [
+      "4085",
+      "b024"
+    ],
+    "bounds": [
+      145,
+      136,
+      1090,
+      769
+    ]
+  },
+  {
+    "name": "G703 HERO",
+    "file": "photos25/g703-hero-wireless-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g703-hero-wireless-gaming-mouse",
+    "ids": [
+      "4086",
+      "c090"
+    ],
+    "bounds": [
+      365,
+      126,
+      380,
+      699
+    ]
+  },
+  {
+    "name": "G705",
+    "file": "photos25/g705-wireless-gaming-mouse.png",
+    "url": "https://www.logitech.com/en-ph/shop/p/g705-wireless-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      134,
+      123,
+      821,
+      555
+    ]
+  },
+  {
+    "name": "G900",
+    "file": "photos25/g900.png",
+    "url": "https://resource.logitechg.com/content/dam/gaming/en/products/g900/g900-gallery-1.png",
+    "ids": [
+      "c081",
+      "4053"
+    ],
+    "bounds": [
+      512,
+      16,
+      486,
+      1081
+    ]
+  },
+  {
+    "name": "G903 HERO",
+    "file": "photos25/g903-hero-wireless-gaming-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g903-hero-wireless-gaming-mouse",
+    "ids": [
+      "c091",
+      "4087"
+    ],
+    "bounds": [
+      358,
+      96,
+      383,
+      759
+    ]
+  },
+  {
+    "name": "Lift for Business",
+    "file": "photos25/lift-vertical-ergonomic-mouse-business.png",
+    "url": "https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse-business",
+    "ids": [],
+    "bounds": [
+      273,
+      53,
+      579,
+      841
+    ]
+  },
+  {
+    "name": "Lift for Mac",
+    "file": "photos25/lift-vertical-ergonomic-mouse-mac.png",
+    "url": "https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse-mac",
+    "ids": [],
+    "bounds": [
+      296,
+      86,
+      532,
+      773
+    ]
+  },
+  {
+    "name": "Lift",
+    "file": "photos25/lift-vertical-ergonomic-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/lift-vertical-ergonomic-mouse",
+    "ids": [],
+    "bounds": [
+      308,
+      125,
+      482,
+      700
+    ]
+  },
+  {
+    "name": "M100",
+    "file": "photos25/m100-usb-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m100-usb-mouse",
+    "ids": [],
+    "bounds": [
+      354,
+      99,
+      393,
+      760
+    ]
+  },
+  {
+    "name": "M100n",
+    "file": "photos25/m100n-corded-mouse.png",
+    "url": "https://www.logicool.co.jp/ja-jp/shop/p/m100n-corded-mouse",
+    "ids": [],
+    "bounds": [
+      361,
+      159,
+      375,
+      699
+    ]
+  },
+  {
+    "name": "M110 Silent",
+    "file": "photos25/m110-silent-corded-mouse.png",
+    "url": "https://www.logitech.com/es-mx/shop/p/m110-silent-corded-mouse",
+    "ids": [
+      "c064"
+    ],
+    "bounds": [
+      354,
+      99,
+      393,
+      761
+    ]
+  },
+  {
+    "name": "M170",
+    "file": "photos25/m170-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m170-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      291,
+      76,
+      519,
+      793
+    ]
+  },
+  {
+    "name": "M171",
+    "file": "photos25/m171-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/m171-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      281,
+      43,
+      544,
+      850
+    ]
+  },
+  {
+    "name": "M172",
+    "file": "photos25/m172-wireless-mouse.png",
+    "url": "https://www.logitech.com/zh-cn/shop/p/m172-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      291,
+      76,
+      519,
+      793
+    ]
+  },
+  {
+    "name": "M185",
+    "file": "photos25/m185-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m185-wireless-mouse",
+    "ids": [
+      "4038",
+      "4054"
+    ],
+    "bounds": [
+      360,
+      168,
+      374,
+      617
+    ]
+  },
+  {
+    "name": "M186",
+    "file": "photos25/m186-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-ph/shop/p/m186-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      316,
+      87,
+      465,
+      771
+    ]
+  },
+  {
+    "name": "M187",
+    "file": "photos25/m187-mini-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m187-mini-wireless-mouse",
+    "ids": [
+      "4019"
+    ],
+    "bounds": [
+      314,
+      86,
+      472,
+      774
+    ]
+  },
+  {
+    "name": "M190",
+    "file": "photos25/m190-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m190-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      309,
+      47,
+      482,
+      850
+    ]
+  },
+  {
+    "name": "M196",
+    "file": "photos25/m196-bluetooth-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m196-bluetooth-mouse",
+    "ids": [],
+    "bounds": [
+      330,
+      80,
+      478,
+      791
+    ]
+  },
+  {
+    "name": "M220 Silent",
+    "file": "photos25/m220-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m220-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      304,
+      73,
+      488,
+      805
+    ]
+  },
+  {
+    "name": "M221 Silent",
+    "file": "photos25/m221-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/m221-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      321,
+      97,
+      456,
+      751
+    ]
+  },
+  {
+    "name": "M235r",
+    "file": "photos25/m235r-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-sg/shop/p/m235r-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      304,
+      69,
+      489,
+      807
+    ]
+  },
+  {
+    "name": "M240 Silent",
+    "file": "photos25/m240-silent-bluetooth-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m240-silent-bluetooth-mouse",
+    "ids": [],
+    "bounds": [
+      278,
+      25,
+      544,
+      897
+    ]
+  },
+  {
+    "name": "M240 for Business",
+    "file": "photos25/m240-wireless-mouse-business.png",
+    "url": "https://www.logitech.com/en-us/business/shop/p/m240-wireless-mouse-business",
+    "ids": [],
+    "bounds": [
+      289,
+      43,
+      522,
+      861
+    ]
+  },
+  {
+    "name": "M280",
+    "file": "photos25/m280-wireless-mouse.png",
+    "url": "https://www.logitech.com/es-mx/shop/p/m280-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      274,
+      58,
+      519,
+      827
+    ]
+  },
+  {
+    "name": "M310",
+    "file": "photos25/m310-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m310-wireless-mouse",
+    "ids": [
+      "1024"
+    ],
+    "bounds": [
+      326,
+      69,
+      454,
+      807
+    ]
+  },
+  {
+    "name": "M317",
+    "file": "photos25/m317-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m317-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      308,
+      70,
+      485,
+      806
+    ]
+  },
+  {
+    "name": "M325s",
+    "file": "photos25/m325s-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m325s-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      326,
+      100,
+      465,
+      759
+    ]
+  },
+  {
+    "name": "M330 Silent Plus",
+    "file": "photos25/m330-silent-plus-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m330-silent-plus-mouse",
+    "ids": [],
+    "bounds": [
+      274,
+      58,
+      519,
+      827
+    ]
+  },
+  {
+    "name": "M331 Silent Plus",
+    "file": "photos25/m331-silent-plus-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m331-silent-plus-mouse",
+    "ids": [],
+    "bounds": [
+      274,
+      58,
+      519,
+      827
+    ]
+  },
+  {
+    "name": "M340",
+    "file": "photos25/m340-wireless-mouse-collection.png",
+    "url": "https://www.logitech.com/en-ca/shop/p/m340-wireless-mouse-collection",
+    "ids": [],
+    "bounds": [
+      329,
+      69,
+      442,
+      806
+    ]
+  },
+  {
+    "name": "Pebble M350",
+    "file": "photos25/m350-pebble-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/m350-pebble-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      328,
+      65,
+      446,
+      814
+    ]
+  },
+  {
+    "name": "M500s",
+    "file": "photos25/m500s-corded-mouse.png",
+    "url": "https://www.logitech.com/en-eu/shop/p/m500s-corded-mouse.910-005784",
+    "ids": [
+      "c093"
+    ],
+    "bounds": [
+      107,
+      13,
+      863,
+      915
+    ]
+  },
+  {
+    "name": "M510",
+    "file": "photos25/m510-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m510-wireless-mouse",
+    "ids": [
+      "1025",
+      "4051"
+    ],
+    "bounds": [
+      330,
+      70,
+      441,
+      807
+    ]
+  },
+  {
+    "name": "Signature M550",
+    "file": "photos25/m550-signature-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m550-signature-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      355,
+      121,
+      393,
+      707
+    ]
+  },
+  {
+    "name": "ERGO M575",
+    "file": "photos25/m575-ergo-wireless-trackball.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m575-ergo-wireless-trackball",
+    "ids": [],
+    "bounds": [
+      252,
+      36,
+      659,
+      883
+    ]
+  },
+  {
+    "name": "ERGO M575SP",
+    "file": "photos25/m575sp-ergo-wireless-trackball.png",
+    "url": "https://www.logitech.com/en-ph/shop/p/m575sp-ergo-wireless-trackball",
+    "ids": [],
+    "bounds": [
+      258,
+      85,
+      576,
+      779
+    ]
+  },
+  {
+    "name": "M585",
+    "file": "photos25/m585-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m585-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      305,
+      79,
+      491,
+      788
+    ]
+  },
+  {
+    "name": "M590",
+    "file": "photos25/m590-silent-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m590-silent-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      303,
+      76,
+      495,
+      793
+    ]
+  },
+  {
+    "name": "Signature M650 for Business",
+    "file": "photos25/m650-signature-for-business.png",
+    "url": "https://www.logitech.com/en-us/business/shop/p/m650-signature-for-business",
+    "ids": [],
+    "bounds": [
+      326,
+      75,
+      448,
+      795
+    ]
+  },
+  {
+    "name": "Signature M650",
+    "file": "photos25/m650-signature-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m650-signature-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      367,
+      150,
+      366,
+      649
+    ]
+  },
+  {
+    "name": "M705",
+    "file": "photos25/m705-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m705-wireless-mouse",
+    "ids": [
+      "101b",
+      "406d"
+    ],
+    "bounds": [
+      294,
+      78,
+      513,
+      789
+    ]
+  },
+  {
+    "name": "M705m",
+    "file": "photos25/m705m-wireless-mouse.png",
+    "url": "https://www.logicool.co.jp/ja-jp/shop/p/m705m-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      299,
+      86,
+      503,
+      774
+    ]
+  },
+  {
+    "name": "M720 Triathlon",
+    "file": "photos25/m720-triathlon.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m720-triathlon",
+    "ids": [
+      "405e",
+      "b015"
+    ],
+    "bounds": [
+      296,
+      84,
+      509,
+      777
+    ]
+  },
+  {
+    "name": "M720r",
+    "file": "photos25/m720r-triathlon.png",
+    "url": "https://www.logicool.co.jp/ja-jp/shop/p/m720r-triathlon",
+    "ids": [],
+    "bounds": [
+      297,
+      86,
+      507,
+      774
+    ]
+  },
+  {
+    "name": "Signature Plus M750",
+    "file": "photos25/m750-signature-plus-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/m750-signature-plus-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      368,
+      150,
+      365,
+      649
+    ]
+  },
+  {
+    "name": "Signature M750",
+    "file": "photos25/m750-signature-wireless-mouse.png",
+    "url": "https://www.logicool.co.jp/ja-jp/shop/p/m750-signature-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      326,
+      76,
+      448,
+      794
+    ]
+  },
+  {
+    "name": "M86",
+    "file": "photos25/m86-corded-mouse.png",
+    "url": "https://www.logitech.com/zh-cn/shop/p/m86-corded-mouse",
+    "ids": [],
+    "bounds": [
+      446,
+      92,
+      208,
+      389
+    ]
+  },
+  {
+    "name": "Mobi Fold",
+    "file": "photos25/mobi-fold-mouse.png",
+    "url": "https://www.logitech.com/en-eu/shop/p/mobi-fold-mouse",
+    "ids": [],
+    "bounds": [
+      369,
+      91,
+      363,
+      768
+    ]
+  },
+  {
+    "name": "MX Anywhere 3S for Business",
+    "file": "photos25/mx-anywhere-3s-business.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-anywhere-3s-business",
+    "ids": [],
+    "bounds": [
+      308,
+      106,
+      482,
+      750
+    ]
+  },
+  {
+    "name": "MX Anywhere 3S for Mac",
+    "file": "photos25/mx-anywhere-3s-for-mac.png",
+    "url": "https://www.logitech.com/en-in/shop/p/mx-anywhere-3s-for-mac",
+    "ids": [],
+    "bounds": [
+      299,
+      82,
+      505,
+      786
+    ]
+  },
+  {
+    "name": "MX Anywhere 3S",
+    "file": "photos25/mx-anywhere-3s.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-anywhere-3s",
+    "ids": [
+      "b037"
+    ],
+    "bounds": [
+      297,
+      88,
+      506,
+      785
+    ]
+  },
+  {
+    "name": "MX Ergo S",
+    "file": "photos25/mx-ergo-s-wireless-trackball-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-ergo-s-wireless-trackball-mouse",
+    "ids": [],
+    "bounds": [
+      257,
+      84,
+      589,
+      782
+    ]
+  },
+  {
+    "name": "MX Ergo",
+    "file": "photos25/mx-ergo-wireless-trackball-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-ergo-wireless-trackball-mouse",
+    "ids": [
+      "b01d",
+      "406f"
+    ],
+    "bounds": [
+      23,
+      125,
+      1048,
+      703
+    ]
+  },
+  {
+    "name": "MX Master 3 for Mac",
+    "file": "photos25/mx-master-3-mac-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-za/shop/p/mx-master-3-mac-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      259,
+      40,
+      582,
+      866
+    ]
+  },
+  {
+    "name": "MX Master 3S for Business",
+    "file": "photos25/mx-master-3s-business-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s-business-wireless-mouse",
+    "ids": [
+      "b035"
+    ],
+    "bounds": [
+      250,
+      28,
+      599,
+      890
+    ]
+  },
+  {
+    "name": "MX Master 3S for Mac",
+    "file": "photos25/mx-master-3s-mac-bluetooth-mouse.png",
+    "url": "https://www.logitech.com/en-in/shop/p/mx-master-3s-mac-bluetooth-mouse",
+    "ids": [],
+    "bounds": [
+      264,
+      56,
+      555,
+      825
+    ]
+  },
+  {
+    "name": "MX Master 3S",
+    "file": "photos25/mx-master-3s.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s",
+    "ids": [
+      "b034"
+    ],
+    "bounds": [
+      296,
+      92,
+      513,
+      761
+    ]
+  },
+  {
+    "name": "MX Master 4 for Business",
+    "file": "photos25/mx-master-4-business.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-4-business",
+    "ids": [],
+    "bounds": [
+      215,
+      78,
+      550,
+      798
+    ]
+  },
+  {
+    "name": "MX Master 4 for Mac",
+    "file": "photos25/mx-master-4-mac.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-4-mac",
+    "ids": [],
+    "bounds": [
+      255,
+      90,
+      530,
+      770
+    ]
+  },
+  {
+    "name": "MX Master 4",
+    "file": "photos25/mx-master-4.png",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-4",
+    "ids": [],
+    "bounds": [
+      255,
+      90,
+      530,
+      770
+    ]
+  },
+  {
+    "name": "MX Vertical",
+    "file": "photos25/mx-vertical-ergonomic-mouse.png",
+    "url": "https://www.logitech.com/en-us/business/shop/p/mx-vertical-ergonomic-mouse",
+    "ids": [
+      "b020",
+      "407b",
+      "c08a"
+    ],
+    "bounds": [
+      37,
+      72,
+      1027,
+      800
+    ]
+  },
+  {
+    "name": "Pebble 2 M350S",
+    "file": "photos25/pebble-2-m350s-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/pebble-2-m350s-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      369,
+      144,
+      362,
+      661
+    ]
+  },
+  {
+    "name": "Pebble Up",
+    "file": "photos25/pebble-up-wireless-mouse.png",
+    "url": "https://www.logitech.com/zh-cn/shop/p/pebble-up-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      364,
+      145,
+      372,
+      660
+    ]
+  },
+  {
+    "name": "POP Mouse",
+    "file": "photos25/pop-wireless-mouse.png",
+    "url": "https://www.logitech.com/en-us/shop/p/pop-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      364,
+      145,
+      375,
+      662
+    ]
+  },
+  {
+    "name": "PRO 2 LIGHTSPEED",
+    "file": "photos25/pro-2-lightspeed.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-2-lightspeed",
+    "ids": [],
+    "bounds": [
+      382,
+      80,
+      336,
+      669
+    ]
+  },
+  {
+    "name": "G PRO Gaming Mouse",
+    "file": "photos25/pro-gaming-mouse.png",
+    "url": "https://www.logitech.com/zh-cn/shop/p/pro-gaming-mouse",
+    "ids": [],
+    "bounds": [
+      347,
+      0,
+      402,
+      810
+    ]
+  },
+  {
+    "name": "G PRO HERO",
+    "file": "photos25/pro-hero.png",
+    "url": "https://www.logitechg.com/en-ph/shop/p/pro-hero",
+    "ids": [],
+    "bounds": [
+      13,
+      91,
+      1028,
+      658
+    ]
+  },
+  {
+    "name": "G PRO Wireless",
+    "file": "photos25/pro-wireless-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-wireless-mouse",
+    "ids": [
+      "4079",
+      "c088"
+    ],
+    "bounds": [
+      351,
+      17,
+      399,
+      791
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2 DEX SE",
+    "file": "photos25/pro-x-superlight-2-dex-se.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-dex-se",
+    "ids": [],
+    "bounds": [
+      333,
+      71,
+      440,
+      817
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2 DEX",
+    "file": "photos25/pro-x-superlight-2-dex.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-dex",
+    "ids": [],
+    "bounds": [
+      363,
+      127,
+      374,
+      694
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2 SE",
+    "file": "photos25/pro-x-superlight-2-se.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2-se",
+    "ids": [],
+    "bounds": [
+      374,
+      125,
+      353,
+      701
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2c SE",
+    "file": "photos25/pro-x-superlight-2c-se.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2c-se",
+    "ids": [],
+    "bounds": [
+      370,
+      128,
+      360,
+      694
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2c",
+    "file": "photos25/pro-x-superlight-2c.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-2c",
+    "ids": [],
+    "bounds": [
+      369,
+      128,
+      361,
+      695
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT",
+    "file": "photos25/pro-x-superlight-wireless-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x-superlight-wireless-mouse",
+    "ids": [
+      "4093",
+      "c094"
+    ],
+    "bounds": [
+      102,
+      219,
+      903,
+      377
+    ]
+  },
+  {
+    "name": "PRO X SUPERLIGHT 2",
+    "file": "photos25/pro-x2-superlight-wireless-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x2-superlight-wireless-mouse",
+    "ids": [],
+    "bounds": [
+      376,
+      129,
+      350,
+      694
+    ]
+  },
+  {
+    "name": "PRO X2 SUPERSTRIKE",
+    "file": "photos25/pro-x2-superstrike-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x2-superstrike-mouse",
+    "ids": [],
+    "bounds": [
+      155,
+      350,
+      775,
+      247
+    ]
+  },
+  {
+    "name": "PRO X3 SUPERSTRIKE",
+    "file": "photos25/pro-x3-superstrike-mouse.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x3-superstrike-mouse",
+    "ids": [],
+    "bounds": [
+      373,
+      124,
+      354,
+      703
+    ]
+  },
+  {
+    "name": "G102 LIGHTSYNC",
+    "file": "mouse.png",
+    "url": "https://www.logitechg.com/en-ph/shop/p/g102-lightsync-rgb-gaming-mouse",
+    "ids": [
+      "c092"
+    ],
+    "bounds": [
+      808,
+      76,
+      885,
+      1802
+    ]
+  },
+  {
+    "name": "G305 LIGHTSPEED",
+    "file": "g305.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g305-lightspeed-wireless-gaming-mouse",
+    "ids": [
+      "4074"
+    ],
+    "bounds": [
+      811,
+      287,
+      880,
+      1583
+    ]
+  },
+  {
+    "name": "G502 HERO",
+    "file": "g502.png",
+    "url": "https://www.logitechg.com/en-us/shop/p/g502-hero-gaming-mouse",
+    "ids": [
+      "c08b"
+    ],
+    "bounds": [
+      752,
+      92,
+      983,
+      1865
+    ]
+  }
+]

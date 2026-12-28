@@ -1,0 +1,15 @@
+Package: micaform
+Version: 1:0.0.1-1
+Architecture: all
+Provides: nexus-mouse
+Conflicts: nexus-mouse
+Replaces: nexus-mouse
+Section: utils
+Priority: optional
+Maintainer: pyan404 <micaform@localhost.invalid>
+Depends: python3 (>= 3.10), python3-dbus, python3-pyudev, python3-pyside6.qtcore | python3-pyqt6, python3-pyside6.qtgui | python3-pyqt6, python3-pyside6.qtwidgets | python3-pyqt6, python3-pyside6.qtdbus | python3-pyqt6, libqt6svg6, qt6-svg-plugins | libqt6svg6 (<< 6.7), qt6-qpa-plugins, ratbagd, systemd, udev, fonts-noto-core
+Recommends: qt6-wayland
+Description: Configure Logitech mice and G102 LIGHTSYNC on Linux
+ Independent Russian-language Qt 6 application for lighting, DPI and
+ button assignments. Includes the native G102 LIGHTSYNC HID++ backend,
+ a ratbagd adapter and an optional user-session RGB restore service.

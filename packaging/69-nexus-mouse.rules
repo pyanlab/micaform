@@ -1,0 +1,2 @@
+# G102/G203 LIGHTSYNC HID++ interface. Access for local active desktop session only.
+ACTION!="remove", SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c092", TAG+="uaccess"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Micaform
+Name[ru]=Micaform
+Comment=Configure Logitech gaming mice
+Comment[ru]=Подсветка, DPI и кнопки мышей Logitech
+Exec=micaform
+Icon=micaform
+Terminal=false
+StartupNotify=true
+Categories=Settings;HardwareSettings;Qt;
+Keywords=Logitech;Lightsync;G102;RGB;DPI;Mouse;
+Keywords[ru]=Logitech;Lightsync;G102;RGB;DPI;мышь;подсветка;

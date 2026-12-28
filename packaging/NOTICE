@@ -1,0 +1,14 @@
+Micaform 0.0.1
+Copyright (c) 2026 pyan404
+
+Original Micaform code, build scripts and documentation are licensed under
+the MIT License. See LICENSE. This grant excludes third-party materials.
+
+Micaform is an independent project. Logitech does not develop or endorse it.
+
+Onest (static instances created with fontTools from the variable font) is
+distributed under SIL OFL 1.1. See source/Onest-OFL.txt or
+/usr/share/micaform/Onest-OFL.txt for the copyright and license text.
+
+Qt, PySide6 or PyQt6, and the other runtime dependencies are provided by
+the operating system under their respective licenses.

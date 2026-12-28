@@ -1,0 +1,46 @@
+import os,sys,time,tempfile
+os.environ['QT_QPA_PLATFORM']='offscreen'
+tmp=tempfile.TemporaryDirectory()
+os.environ['XDG_CONFIG_HOME']=tmp.name
+sys.path.insert(0,sys.argv[1] if len(sys.argv)>1 else 'source')
+from app import *
+import app
+app.hw.discover=lambda:([],'')
+class Stage(Window):
+    def scan(self,*a,**kw):pass
+q=QApplication([])
+w=Stage();w.watch.stop()
+w.resize(1200,800)
+w.device=dict(name='G102 LIGHTSYNC',model='usb:046d:c092:0',direct=True,id='demo')
+w.devs=[w.device];w.label='Рабочий стол';w.profiles={}
+w.cap=dict(direct=True,dpis=[],modes=[],profile='',zones=0,rates=[])
+w.base=dict(dpi=1600,hz=1000,steps=[],buttons=[],led=dict(hw.RGB,colors=['#FFFFFF']*3))
+w.data=deepcopy(w.base)
+w.page=1;w.rebuild()
+main=w.grab()
+s=LaunchScreen(w);s.resize(1200,800)
+frame=QImage(1200,800,QImage.Format.Format_RGB32)
+def draw(t):
+    frame.fill(Qt.GlobalColor.black)
+    p=QPainter(frame)
+    if t>s.BLEND:p.drawPixmap(0,0,main)
+    s.draw(p,t)
+    p.end()
+draw(1850)
+if '--video' in sys.argv:
+    for i in range(288):
+        draw(i*1000/60)
+        sys.stdout.buffer.write(frame.constBits())
+else:
+    if '--still' in sys.argv:frame.save('../outputs/Micaform-Snow.png')
+    first=frame.copy();draw(2150)
+    assert first.copy(0,0,310,800)!=frame.copy(0,0,310,800)
+    start=time.perf_counter()
+    for i in range(90):draw(1000+i*16)
+    print('Average ms/frame:',round((time.perf_counter()-start)*1000/90,2))
+    draw(4800)
+    w.show();q.processEvents()
+    assert s.timer.isActive()
+    s.finish()
+    assert not s.timer.isActive() and w.intro is None
+    w.close()

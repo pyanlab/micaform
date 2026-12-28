@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="glass" x2="0.33" y2="1"><stop stop-color="#21364c"/><stop offset="1" stop-color="#07111d"/></linearGradient>
+<linearGradient id="ice" x1="0.45" y1="0" x2="0.58" y2="1"><stop stop-color="#ffffff"/><stop offset=".46" stop-color="#cef2ff"/><stop offset="1" stop-color="#55b5ff"/></linearGradient>
+<linearGradient id="edge" x2=".28" y2="1"><stop stop-color="#b6eaff"/><stop offset="1" stop-color="#388de0"/></linearGradient>
+</defs>
+<rect x="3" y="3" width="122" height="122" rx="31" fill="url(#glass)" stroke="#375371"/>
+<g transform="translate(6 18) scale(.79)">
+<path d="M7 101L34 28L48 28L66 62L100 28L121 28L100 89L76 101L92 58L60 89L41 55L29 90Z" fill="url(#ice)"/>
+<path d="M7 101L34 28L41 55L29 90Z M76 101L92 58L121 28L100 89Z" fill="url(#edge)"/>
+<g transform="rotate(-7 106 29) translate(87 2) scale(.879)">
+<defs>
+<linearGradient id="red" x1="0" x2=".92" y1=".1" y2=".7"><stop stop-color="#ff7566"/><stop offset=".44" stop-color="#e53342"/><stop offset="1" stop-color="#9d172d"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ffffff"/><stop offset=".66" stop-color="#f6f7fa"/><stop offset="1" stop-color="#c1ccdf"/></linearGradient>
+</defs>
+<path fill="url(#red)" d="M7 25C16 9 28 -1 42 4C51 7 54 18 58 26L52 29L42 18Q44 27 42 34Z"/>
+<path fill="#83122a" opacity=".55" d="M34 14Q41 13 48 24L42 18L42 28Q40 17 34 14"/>
+<path fill="#ffb5a3" opacity=".42" d="M13 21Q25 4 38 6Q26 8 19 21Z"/>
+<path fill="#000000" opacity=".26" d="M7 24Q22 25 43 33L41 40Q22 32 6 31Z"/>
+<path fill="url(#fur)" d="M4 23Q5 20 9 20Q25 20 43 29Q47 31 44 37Q43 40 39 39Q22 31 6 31Q1 30 4 23"/>
+<circle cx="56" cy="29" r="7" fill="url(#fur)"/>
+</g></g></svg>

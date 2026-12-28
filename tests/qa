@@ -1,0 +1,194 @@
+import os,sys,time,traceback
+import tempfile
+isolated=tempfile.TemporaryDirectory()
+os.environ["XDG_CONFIG_HOME"]=isolated.name
+sys.path.insert(0,sys.argv[1] if len(sys.argv)>1 else '/usr/share/micaform')
+from app import *
+import restore
+errors=[]
+sys.excepthook=lambda *exc:(traceback.print_exception(*exc),errors.append(exc))
+d0=dict(name='Logitech G102 LIGHTSYNC',model='usb:046d:c092:0',direct=('hidraw3','u','G102','path'),id='test',path=None)
+d1=dict(name='Logitech G305',model='usb:046d:4074:0',direct=None,id='second',path=None)
+d2=dict(name='USB Optical',model='usb:1111:2222:0',direct=None,id='test3',other=True,path=None)
+raw=hw.read
+hw.discover=lambda:([d0,d1,d2],'')
+def sample(d):
+ if d!=d0:return raw(d)
+ return dict(direct=True,dpis=list(range(50,8001,50)),depth=1,rates=[125,250,500,1000],allowed=[[0,1,2,3]]*6,modes=list(hw.EFFECTS),zones=3,note='',profile='HID++',stages=list(range(50,8001,50)),can_off=[False,False,False,True,True]),dict(dpi=1650,hz=1000,steps=[400,800,1600,3200,0],buttons=[[1,i] for i in range(1,6)]+[[2,hw.SPECIAL+7]],led=deepcopy(hw.RGB))
+cap,current=sample(d0)
+hw.read=lambda d:(deepcopy(cap),deepcopy(current)) if d==d0 else raw(d)
+class Fake:
+ def __enter__(self):return self
+ def __exit__(self,*args):pass
+ def feature(self,n):return 1
+ def cmd(self,*args):return bytes([0,3 if writes else 0])+bytes(14)
+hw.link=lambda dev:Fake()
+writes=[]
+def write(dev,c,base,after,fields):
+ assert pf.history(FILE.parent,dev)
+ for field in fields:current[field]=deepcopy(after[field])
+ writes.append(fields)
+ return 'echo'
+hw.apply=write
+hw.firmware=lambda d:'TEST'
+
+q=QApplication([])
+q.setStyle('Fusion')
+w=Window();w.prompt=lambda *args:True;w.alert=lambda e:errors.append(str(e));w.watch.stop()
+def wait(seconds):
+ until=time.monotonic()+seconds
+ while time.monotonic()<until:q.processEvents();time.sleep(.006)
+def wait_idle():
+ deadline=time.monotonic()+5
+ q.processEvents()
+ while w.busy and time.monotonic()<deadline:
+  q.processEvents();time.sleep(.006)
+ assert not w.busy,'Background operation timed out'
+def snap():
+ wait(.03)
+ assert not w.grab().isNull()
+ assert not errors,errors
+w.show();wait(.25);assert w.device and not w.busy
+w.resize(1240,805)
+w.conf['animate']=True
+w.setpage(0,2);w.setpage(0,1);w.motion['nav'].setCurrentTime(75)
+assert -169<w.markers['nav']<-4,w.markers
+w.setpage(0,0);wait(.30)
+assert w.markers['nav']==161 and not w.cover.isVisible(),w.markers
+w.setpage(0,2);w.selectZone(2);wait(.30)
+assert w.markers['zone']>335
+w.selectZone(-1);wait(.28)
+assert next(b for b,*_ in w.widgets if isinstance(b,Btn) and b.style=='switch').progress==1
+w.selectZone(0);w.cancel();wait(.25)
+print('Transitions, retargeting and switches OK')
+w.conf['animate']=False
+for width,height in [(900,600),(1024,840),(1366,768),(1920,1080)]:
+ w.resize(width,height)
+ for page,tab in [(0,2),(0,1),(0,0),(1,2),(2,2),(3,2),(4,2)]:
+  w.setpage(page,tab);snap()
+  header=[o for o,*_ in w.widgets if o.isVisible() and isinstance(o,Btn) and o.style in ('nav','device','profile','icon')]
+  assert len(header)==7
+  for i,b in enumerate(header):
+   assert w.rect().contains(b.geometry())
+   assert not any(b.geometry().intersects(c.geometry()) for c in header[i+1:])
+assert QFontInfo(font(19)).family()=='Onest'
+assert not winterMark.pix.isNull()
+assert len({QFontInfo(font(19,k)).weight() for k in (400,500,600,700)})==4
+def point(x,y):
+ return QPointF(w.stageWidth/2+x*.9*w.s,w.cy+(94+y*.9)*w.s)
+w.setpage(0,2)
+assert w.hitZone(point(-276,651))==0 and w.hitZone(point(276,651))==2
+w.setpage(0,1)
+for i,(_,_,x,y) in enumerate(BUTTON_POINTS):assert w.hitButton(point(x,y))==i
+w.setpage(2)
+def switch_snow():
+ next(b for b,*_ in w.widgets if isinstance(b,Btn) and b.text()=='Снег в меню').click()
+assert w.snowTimer.isActive()
+switch_snow()
+assert not w.snowTimer.isActive() and not readconfig()['menu_snow']
+switch_snow()
+assert w.snowTimer.isActive() and readconfig()['menu_snow']
+w.hide();assert not w.snowTimer.isActive()
+w.show();assert w.snowTimer.isActive()
+print('28 layouts, pointer targets, fonts and snow preferences OK')
+w.resize(1240,805)
+assert not w.windowIcon().pixmap(32,32).isNull()
+for t in range(3):w.setpage(0,t);snap()
+for page in (1,2,0):w.setpage(page);snap()
+w.setpage(0,2);w.selectZone(1);w.setColor(QColor('#7B44DA'));snap()
+for i in [3,4,0]:w.setpage(i);snap()
+w.apply();wait_idle();assert w.status.startswith('RGB'),w.status
+assert readconfig()['test']['applied_rgb']['colors'][1]=='#7B44DA'
+w.inspect_device();wait_idle();snap()
+assert w.fw=='TEST'
+w.setpage(0,0)
+QTimer.singleShot(60,lambda:q.activeModalWidget().accept())
+w.dpi_match();snap()
+QTimer.singleShot(60,lambda:q.activeModalWidget().accept())
+w.smart_rgb();snap()
+w.data['dpi']=800
+w.data['buttons'][3]=[3,30]
+w.led['smart']={'800':'#FF8800'}
+f=str(FILE.parent/'test.mica')
+QFileDialog.getSaveFileName=lambda *args:(f,'')
+QFileDialog.getOpenFileName=lambda *args:(f,'')
+w.export_file()
+assert Path(f).is_file()
+w.cancel();w.import_file();snap()
+assert w.data['dpi']==800 and current['dpi']==1650 and len(writes)==1
+assert w.label!='Рабочий стол'
+w.apply();wait_idle();snap()
+assert current['dpi']==800 and current['buttons'][3]==[3,30]
+w.setpage(1);snap()
+last=pf.history(FILE.parent,d0)[0]
+w.undo_profile(last);wait_idle();snap()
+assert current['dpi']==1650 and current['buttons'][3]==[1,4] and current['led']['colors'][1]=='#7B44DA'
+assert len(writes)==3
+w.setpage(0,2)
+print('Profile Share and Safe Mode passed')
+# Persistence and device switching. Drive only the isolated simulated device.
+import app
+from unittest.mock import patch
+w.setpage(0,0);snap()
+for v,expect in [('0',50),('1626',1650),('999999',8000),('400',400),('1650',1650)]:
+ w.dedit.setText(v);w.dedit.editingFinished.emit()
+ assert w.data['dpi']==expect,(v,w.data['dpi'])
+w.cancel()
+with patch.object(QInputDialog,'getText',return_value=('Игры',True)):
+ w.store_profile(True)
+assert w.label=='Игры' and 'Игры' in readconfig()['test']['profiles']
+saved=deepcopy(w.conf)
+with patch.object(app,'persist',side_effect=OSError('disk full')),patch.object(QInputDialog,'getText',return_value=('Новый',True)):
+ for action in (w.rename_profile,w.remove_profile,lambda:w.store_profile(True)):
+  action();assert errors and 'disk full' in errors.pop()
+  assert w.label=='Игры' and w.conf==saved and readconfig()==saved
+with patch.object(QInputDialog,'getText',return_value=('Работа',True)):
+ w.rename_profile()
+assert w.label=='Работа' and 'Игры' not in w.profiles
+w.setpage(0,0);w.dedit.setText('1321')
+w.scan(quiet=True);wait_idle()
+assert w.dedit.text()=='1321'
+w.dedit.editingFinished.emit();assert w.data['dpi']==1300
+w.disconnected('test');snap()
+w.scan(d0['id'],quiet=True);wait_idle()
+assert w.label=='Работа' and w.data['dpi']==1300 and not w.drafts
+w.remove_profile();assert 'Работа' not in readconfig()['test']['profiles']
+w.cancel()
+old=FILE.read_bytes()
+persist(dict(w.conf,example=True))
+FILE.write_bytes(b'{')
+assert readconfig()==json.loads(old)
+FILE.write_bytes(old)
+for width,height in [(900,600),(1024,768),(1366,768),(1920,1080)]:
+ w.resize(width,height)
+ for page,tab in [(0,0),(0,1),(1,1),(2,1)]:
+  w.setpage(page,tab);snap()
+  for obj,*rest in w.widgets:
+   if not obj.isHidden():assert w.rect().contains(obj.geometry()),(width,height,page,tab,obj.geometry())
+w.setpage(0,1)
+assert not w.targets[0].isEnabled()
+assert w.targets[3].isEnabled()
+w.data['buttons'][0]=[0,0]
+w.apply();assert errors and 'левую кнопку' in errors.pop() and len(writes)==3
+w.cancel()
+w.setpage(0,0)
+def match():
+ dialog=q.activeModalWidget()
+ boxes=dialog.findChildren(QSpinBox)
+ for box,val in zip(boxes,[810,1600,1620]):box.setValue(val)
+ dialog.accept()
+QTimer.singleShot(60,match)
+w.dpi_match();assert w.data['dpi']==800 and current['dpi']==1650
+w.cancel()
+print('DPI bounds, Match, disk failures, profile edits, draft, damaged config, keyboard safety, 4 layouts OK')
+
+for m in hw.EFFECTS:
+ w.led['mode']=m;w.rebuild();snap()
+for d in [d1,d2,d0]:
+ w.scan(d['id']);wait_idle();snap();assert w.device==d
+assert not errors,errors
+print('OK',Qt.__module__,qVersion(),'UI / modules / profiles / RGB simulation / replug',flush=True)
+q.aboutToQuit.connect(w.deleteLater)
+QTimer.singleShot(40,w.close)
+assert q.exec()==0
+print('Graceful exit OK')

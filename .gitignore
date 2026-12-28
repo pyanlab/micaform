@@ -1,0 +1,16 @@
+env/
+private/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+*.mica
+*.bak
+.env
+config.json
+backups/
+*.rpm
+*.deb
+*.pkg.tar.zst
+core
+core.*

@@ -1,0 +1,29 @@
+# Maintainer: pyan404
+# Micaform • local, offline source bundle. No GitHub or AUR checkout.
+pkgname=micaform
+pkgver=0.0.1
+epoch=1
+pkgrel=1
+provides=("nexus-mouse=$epoch:$pkgver")
+conflicts=('nexus-mouse')
+replaces=('nexus-mouse')
+pkgdesc='Configure Logitech mice and G102 LIGHTSYNC on Linux'
+arch=('any')
+license=('MIT' 'OFL-1.1' 'LicenseRef-ThirdParty-Assets')
+depends=('python' 'python-dbus' 'python-pyudev' 'pyside6' 'qt6-svg'
+         'libratbag' 'systemd' 'noto-fonts' 'sh' 'coreutils')
+checkdepends=('desktop-file-utils')
+options=('!strip' '!debug' '!zipman')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('HASH')
+
+check() {
+    cd "$srcdir/$pkgname-$pkgver"
+    python -EsB check.py
+    desktop-file-validate usr/share/applications/micaform.desktop
+}
+
+package() {
+    cd "$srcdir/$pkgname-$pkgver"
+    ./install.sh "$pkgdir"
+}

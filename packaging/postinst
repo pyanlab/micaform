@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -d /run/udev ] && command -v udevadm >/dev/null; then
+    udevadm control --reload-rules || :
+    udevadm trigger --action=change --subsystem-match=hidraw --property-match=ID_MODEL_ID=c092 || :
+fi
+exit 0
