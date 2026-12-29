@@ -1,33 +1,20 @@
-# Micaform 0.0.1
+## Language support
 
-**Micaform** — приложение для настройки мышей Logitech в Linux. Основная модель этой беты — **G102 LIGHTSYNC**. Для неё Micaform использует HID++. На других мышах доступные настройки зависят от модели и поддержки в ratbagd.
+Micaform now includes English and Russian. On first launch, the app uses Russian for Russian locales and English otherwise. Choose **Settings → Language** to override the system language, then restart Micaform. Profile names and mouse settings stay unchanged.
 
-### Возможности
+## Язык интерфейса
 
-- **Сенсор** — ступени DPI и частота опроса.
-- **Кнопки** — переназначение действий на доступных кнопках мыши.
-- **Подсветка** — яркость, эффекты и отдельные зоны. На G102 можно привязать цвет к ступени DPI.
-- **Профили** — экспорт в файл `.mica`, импорт для той же модели и возврат к одной из десяти последних резервных копий.
+В Micaform можно выбрать русский или английский язык. По умолчанию для русской локали включается русский, для остальных — английский. Откройте **Настройки → Язык** и перезапустите приложение. Имена профилей и настройки мыши сохраняются.
 
-### Установка
+## Packages
 
-Скачайте свой пакет из **Assets** и выполните команду в папке загрузок. Если обновляете Micaform, сначала закройте приложение.
-
-| Система | Команда |
+| System | Package |
 | --- | --- |
-| Fedora | `sudo dnf install ./Micaform-0.0.1.rpm` |
-| Debian, Ubuntu | `sudo apt install ./micaform_0.0.1-1_all.deb` |
-| Arch Linux | `sudo pacman -U ./micaform-0.0.1-1-any.pkg.tar.zst` |
+| Fedora | `Micaform-0.0.2.rpm` |
+| Debian / Ubuntu | `micaform_0.0.2-1_all.deb` |
+| Arch Linux | `micaform-0.0.2-1-any.pkg.tar.zst` |
+| Arch Linux · PKGBUILD | `Micaform-Arch-0.0.2.tar.gz` |
 
-Для самостоятельной сборки на Arch скачайте `Micaform-Arch-0.0.1.tar.gz`. Контрольные суммы четырёх файлов находятся в `Micaform-0.0.1-SHA256SUMS`.
-
-После первой установки переподключите USB-мышь и откройте Micaform из меню приложений.
-
-### Что важно знать
-
-- На G102 при одновременной работе трёх зон красный может выглядеть розовым. Иногда мышь не отвечает на запрос возможностей RGB.
-- Проверены пакеты для Fedora 45, Debian 13, Ubuntu 24.04 и Arch Linux. Наличие модели в каталоге не гарантирует поддержку всех её функций.
-
-Нашли ошибку? Откройте **Issues** и укажите модель, способ подключения, дистрибутив и шаги, после которых возникает проблема. Серийный номер и личные настройки оставьте у себя.
-
-Код под лицензией MIT · Независимый проект
+**Known issue / Известная проблема**
+On the G102 LIGHTSYNC, red can appear pink when three zones are active.
+На G102 LIGHTSYNC при включении трёх зон красный может выглядеть розовым.

@@ -3,13 +3,13 @@
 <h1 align="center">Micaform</h1>
 <p align="center">Настройка мышей Logitech в Linux</p>
 <p align="center">
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1.rpm"><img src="docs/RPM.svg" alt="Скачать RPM"></a>
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform_0.0.1-1_all.deb"><img src="docs/DEB.svg" alt="Скачать DEB"></a>
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform-0.0.1-1-any.pkg.tar.zst"><img src="docs/PKG.svg" alt="Скачать PKG"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-0.0.2.rpm"><img src="docs/RPM.svg" alt="Скачать RPM"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/micaform_0.0.2-1_all.deb"><img src="docs/DEB.svg" alt="Скачать DEB"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/micaform-0.0.2-1-any.pkg.tar.zst"><img src="docs/PKG.svg" alt="Скачать PKG"></a>
 </p>
-<p align="center"><a href="https://github.com/pyanlab/micaform/releases/tag/v0.0.1-beta.1">Все загрузки · 0.0.1</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-Arch-0.0.1.tar.gz">PKGBUILD</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1-SHA256SUMS">SHA256</a></p>
+<p align="center"><a href="https://github.com/pyanlab/micaform/releases/tag/v0.0.2">Все загрузки · 0.0.2</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-Arch-0.0.2.tar.gz">PKGBUILD</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-0.0.2-SHA256SUMS">SHA256</a></p>
 
-Предпросмотр английского интерфейса 0.0.2. В доступной версии 0.0.1 интерфейс на русском.
+Язык можно изменить в разделе «Настройки → Язык». Перезапустите приложение после выбора.
 
 ![Подсветка, кнопки и DPI на тестовом профиле G102 LIGHTSYNC](docs/demo.gif)
 
@@ -21,20 +21,20 @@ Micaform работает напрямую с **G102 LIGHTSYNC** через HID+
 
 | Linux | Команда |
 | --- | --- |
-| Fedora | `sudo dnf install ./Micaform-0.0.1.rpm` |
-| Debian / Ubuntu | `sudo apt install ./micaform_0.0.1-1_all.deb` |
-| Arch Linux | `sudo pacman -U ./micaform-0.0.1-1-any.pkg.tar.zst` |
+| Fedora | `sudo dnf install ./Micaform-0.0.2.rpm` |
+| Debian / Ubuntu | `sudo apt install ./micaform_0.0.2-1_all.deb` |
+| Arch Linux | `sudo pacman -U ./micaform-0.0.2-1-any.pkg.tar.zst` |
 
 После первой установки переподключите USB-мышь и откройте Micaform из меню приложений. Выберите устройство, измените параметр и нажмите **Применить**. В разделе **Профили** можно вернуться к резервной копии.
 
 <details>
 <summary>Сборка из PKGBUILD на Arch Linux</summary>
 
-Понадобятся `base-devel` и архив `Micaform-Arch-0.0.1.tar.gz` из Assets. Запускайте makepkg от обычного пользователя.
+Понадобятся `base-devel` и архив `Micaform-Arch-0.0.2.tar.gz` из Assets. Запускайте makepkg от обычного пользователя.
 
 ```sh
-tar -xzf Micaform-Arch-0.0.1.tar.gz
-cd Micaform-Arch-0.0.1
+tar -xzf Micaform-Arch-0.0.2.tar.gz
+cd Micaform-Arch-0.0.2
 makepkg -si
 ```
 

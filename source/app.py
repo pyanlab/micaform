@@ -1,4 +1,6 @@
 #!/usr/bin/python3
+import i18n
+from i18n import tr
 import threading,math,sys,os,json,time,traceback,subprocess
 from pathlib import Path
 from copy import deepcopy
@@ -23,12 +25,12 @@ FILE=CONF/'nexus-mouse'/'config.json'
 SERVICE='nexus-mouse-rgb.service'
 A='#BED4EE'; FG='#F3F6FB'; MUT='#AAAFB9'; GREEN='#54D89A'
 BUTTON_POINTS=[(-73,389,-171,389),(73,389,171,389),(0,362,-35,201),(-163,576,-220,576),(-163,482,-220,482),(0,468,94,468)]
-SWATCHES=(('#FF0000','Красный'),('#FF9B1A','Оранжевый'),('#00FF00','Зелёный'),('#0000FF','Синий'),('#9900FF','Фиолетовый'),('#FFFFFF','Белый'))
-ROUTES={'auto':'Авто · с проверкой RGB','echo':'По цветам с проверкой','ranges':'По диапазонам','legacy':'Одним пакетом','single':'По одной зоне'}
-BTN=['Левая кнопка','Правая кнопка','Колесо','Боковая • назад','Боковая • вперёд','Кнопка DPI']
+SWATCHES=(('#FF0000',tr('Красный')),('#FF9B1A',tr('Оранжевый')),('#00FF00',tr('Зелёный')),('#0000FF',tr('Синий')),('#9900FF',tr('Фиолетовый')),('#FFFFFF',tr('Белый')))
+ROUTES={'auto':tr('Авто · с проверкой RGB'),'echo':tr('По цветам с проверкой'),'ranges':tr('По диапазонам'),'legacy':tr('Одним пакетом'),'single':tr('По одной зоне')}
+BTN=[tr('Левая кнопка'),tr('Правая кнопка'),tr('Колесо'),tr('Боковая • назад'),tr('Боковая • вперёд'),tr('Кнопка DPI')]
 def connection(dev):
     if dev['model'].lower().startswith('bluetooth:'):return 'Bluetooth'
-    if 'receiver' in dev['name'].lower() or dev['model'].lower().startswith('usb:046d:4'):return 'USB-приёмник'
+    if 'receiver' in dev['name'].lower() or dev['model'].lower().startswith('usb:046d:4'):return tr('USB-приёмник')
     return 'USB'
 
 def devices_now():
@@ -65,7 +67,7 @@ def background_on():
 def background_set(on):
     action='enable' if on else 'disable'
     r=subprocess.run(['systemctl','--user',action,'--now',SERVICE],capture_output=True,text=True,timeout=12)
-    if r.returncode:raise RuntimeError(r.stderr or 'Не удалось изменить автозапуск')
+    if r.returncode:raise RuntimeError(r.stderr or tr('Не удалось изменить автозапуск'))
 
 def font(px,bold=500,italic=False):
     if not hasattr(font,'family'):
@@ -276,7 +278,7 @@ class Btn(QAbstractButton):
             tw=QFontMetricsF(font(32,700)).horizontalAdvance(title)
             txt(p,rect(14,4,w-56,49),title,32,700)
             circle(p,20,71,5,GREEN)
-            txt(p,rect(36,54,w-44,32),'Подключено  ·  '+connection(host.device),17,500,MUT)
+            txt(p,rect(36,54,w-44,32),tr('Подключено  ·  ')+connection(host.device),17,500,MUT)
             chevron(p,min(w-20,39+tw),29)
         elif k=='profile':
             if hot:box(p,r,'#252A30',None,14)
@@ -291,7 +293,7 @@ class Btn(QAbstractButton):
                 txt(p,rect(55,0,112,h),str(d['dpi'])+' DPI',18,500,FG if hot else MUT)
                 line(p,173,h/2-10,173,h/2+10,'#444950',1.2)
                 glyph(p,'hz',208,h/2,A if hot else MUT,.8)
-                txt(p,rect(232,0,102,h),str(d['hz'])+' Гц',18,500,FG if hot else MUT)
+                txt(p,rect(232,0,102,h),str(d['hz'])+tr(' Гц'),18,500,FG if hot else MUT)
         elif k=='switch':
             v=self.progress
             box(p,r,tint('#414349',ac,v),None,h/2)
@@ -316,7 +318,7 @@ class Btn(QAbstractButton):
             txt(p,r,t,18,600 if sel else 500,A if sel else (FG if hot else MUT),Qt.AlignmentFlag.AlignCenter)
         elif k=='stage':
             box(p,r,bg,'#475868' if hot else '#31353C',13)
-            txt(p,r,t,17,500,FG if t!='Выкл.' else MUT,Qt.AlignmentFlag.AlignCenter)
+            txt(p,r,t,17,500,FG if t!=tr('Выкл.') else MUT,Qt.AlignmentFlag.AlignCenter)
         elif k=='choice':
             box(p,r,bg,'#525C69' if hot else '#31353C',15)
             txt(p,rect(17,0,w-50,h),t,19,500)
@@ -330,7 +332,7 @@ class Btn(QAbstractButton):
 class Picker(QWidget):
     def __init__(self,parent,hue=False):
         super().__init__(parent);self.hue=hue;self.setCursor(Qt.CursorShape.CrossCursor);self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setAccessibleName('Оттенок' if hue else 'Насыщенность и яркость')
+        self.setAccessibleName(tr('Оттенок') if hue else tr('Насыщенность и яркость'))
     def paintEvent(self,e):
         p=QPainter(self);p.setRenderHint(QPainter.RenderHint.Antialiasing)
         d=self.window();s=d.s;w=self.width();h=self.height()
@@ -445,7 +447,7 @@ class Window(QWidget):
             persist(self.conf)
             return True
         except Exception as e:
-            self.alert('Не удалось сохранить настройки на компьютере. '+str(e))
+            self.alert(tr('Не удалось сохранить настройки на компьютере. ')+str(e))
             return False
     def message(self,msg):
         self.status=msg
@@ -485,7 +487,7 @@ class Window(QWidget):
         prior=self.device
         target=which or (prior or {}).get('id') or self.conf.get('selected')
         self.seen=self.history=devices_now()
-        if not quiet:self.message('Поиск устройств…')
+        if not quiet:self.message(tr('Поиск устройств…'))
         def work():
             ds,err=hw.discover()
             if not ds:return ds,None,None,err
@@ -512,7 +514,7 @@ class Window(QWidget):
             if not isinstance(self.prefs.get('name'),str):self.prefs.pop('name',None)
             self.conf['selected']=d['id']
             self.profiles=self.prefs.setdefault('profiles',{})
-            self.label=previous_label or self.prefs.get('name','Рабочий стол')
+            self.label=previous_label or self.prefs.get('name',tr('Рабочий стол'))
             if self.cap['direct']:
                 if self.prefs.get('applied_rgb'):
                     try:
@@ -522,7 +524,7 @@ class Window(QWidget):
                     except (ValueError,TypeError):
                         self.prefs.pop('applied_rgb',None)
                         self.base['led'].update(colors=['#000000']*3,sync=True,brightness=100)
-                        self.message('Настройки RGB повреждены. Выбери цвет заново.')
+                        self.message(tr('Настройки RGB повреждены. Выбери цвет заново.'))
                 else:
                     self.base['led'].update(colors=['#000000']*3,sync=self.cap['zones']!=3,brightness=100)
             self.data=deepcopy(self.base)
@@ -536,7 +538,7 @@ class Window(QWidget):
                     if k in ('buttons','steps') and len(v)!=len(self.base[k]):continue
                     if k=='led' and v['mode'] not in self.cap['modes']:continue
                     self.data[k]=v
-                self.message('Черновик восстановлен. Проверь изменения.')
+                self.message(tr('Черновик восстановлен. Проверь изменения.'))
             self.zone=0;self.offset=0;self.rebuild()
         self.run(work,done,self.disconnected)
     def remember(self):
@@ -548,7 +550,7 @@ class Window(QWidget):
     def diff(self):
         return {k for k in self.data if self.data[k]!=self.base.get(k)}
     def discard(self):
-        return not self.diff() or self.prompt('Есть изменения','Отменить неприменённые изменения?')
+        return not self.diff() or self.prompt(tr('Есть изменения'),tr('Отменить неприменённые изменения?'))
     def reload(self,which=None):
         if self.discard():self.scan(which)
     def setpage(self,p,tab=None):
@@ -584,13 +586,13 @@ class Window(QWidget):
             d['led'].pop('independent',None)
             pf.check(d,self.cap,self.base)
         except (ValueError,KeyError,TypeError):
-            self.alert('Профиль повреждён или несовместим с мышью. Текущие параметры сохранены.');return
+            self.alert(tr('Профиль повреждён или несовместим с мышью. Текущие параметры сохранены.'));return
         self.previousZones=None
         if len(d['buttons'])!=len(self.base['buttons']) or len(d['steps'])!=len(self.base['steps']):
-            self.alert('Изменились возможности устройства. Обновите список.');return
+            self.alert(tr('Изменились возможности устройства. Обновите список.'));return
         self.label=name;self.data=d;self.zone=0;self.offset=0
         self.setpage(0,self.edit_tab())
-        self.message('Профиль загружен • нажмите «Применить»')
+        self.message(tr('Профиль загружен • нажмите «Применить»'))
     def edit_tab(self):
         changed=self.diff()
         if 'buttons' in changed and self.data['buttons']:return 1
@@ -604,7 +606,7 @@ class Window(QWidget):
         if active is not None:candidate['name']=active
         try:persist({**self.conf,self.device['id']:candidate})
         except Exception as e:
-            self.alert('Изменения профиля не сохранены. '+str(e))
+            self.alert(tr('Изменения профиля не сохранены. ')+str(e))
             return False
         self.prefs.update(candidate)
         self.profiles=profiles
@@ -614,38 +616,38 @@ class Window(QWidget):
     def store_profile(self,new=False):
         name=self.label
         if new:
-            name,ok=QInputDialog.getText(self,'Новый профиль','Название профиля')
+            name,ok=QInputDialog.getText(self,tr('Новый профиль'),tr('Название профиля'))
             if not ok or not name.strip():return
             name=name.strip()
             if not pf.valid_name(name):self.alert(pf.NAME_ERROR);return
-            if name in self.profiles and not self.prompt('Профили','Заменить профиль «'+name+'»?'):return
+            if name in self.profiles and not self.prompt(tr('Профили'),tr('Заменить профиль «')+name+'»?'):return
         if self.dbar is not None:self.dedit.editingFinished.emit()
         try:pf.check(self.data,self.cap,self.base)
         except (ValueError,TypeError,KeyError) as e:self.alert(e);return
         if self.commit_profiles({**self.profiles,name:deepcopy(self.data)},name):
-            self.rebuild();self.message('Профиль сохранён на компьютере')
+            self.rebuild();self.message(tr('Профиль сохранён на компьютере'))
     def rename_profile(self):
         old=self.label
         if old not in self.profiles:return
-        name,ok=QInputDialog.getText(self,'Переименовать профиль','Название профиля',text=old)
+        name,ok=QInputDialog.getText(self,tr('Переименовать профиль'),tr('Название профиля'),text=old)
         name=name.strip()
         if not ok or not name or name==old:return
         if not pf.valid_name(name):self.alert(pf.NAME_ERROR);return
-        if name in self.profiles:self.alert('Это имя уже занято.');return
+        if name in self.profiles:self.alert(tr('Это имя уже занято.'));return
         updated=self.profiles.copy()
         updated[name]=updated.pop(old)
-        active=name if self.prefs.get('name','Рабочий стол')==old else None
+        active=name if self.prefs.get('name',tr('Рабочий стол'))==old else None
         if self.commit_profiles(updated,name,active):self.rebuild()
     def remove_profile(self):
         old=self.label
         if old not in self.profiles:return
-        msg='Удалить «'+old+'» с компьютера?'
-        if self.diff():msg+=' Неприменённые правки будут отменены.'
-        if not self.prompt('Профили',msg):return
+        msg=tr('Удалить «')+old+tr('» с компьютера?')
+        if self.diff():msg+=tr(' Неприменённые правки будут отменены.')
+        if not self.prompt(tr('Профили'),msg):return
         updated=self.profiles.copy()
         del updated[old]
-        active=self.prefs.get('name','Рабочий стол')
-        if active==old:active=pf.unique_name('Рабочий стол',updated)
+        active=self.prefs.get('name',tr('Рабочий стол'))
+        if active==old:active=pf.unique_name(tr('Рабочий стол'),updated)
         if self.commit_profiles(updated,active,active):self.cancel()
     def startup(self):
         def finish(_):self.rebuild()
@@ -656,7 +658,7 @@ class Window(QWidget):
     def apply(self):
         if not self.device or self.busy or self.cap.get('readonly'):return
         if self.picker is not None and not self.edit.hasAcceptableInput():
-            self.message('Введи шесть цифр HEX, например #00AACC');self.edit.setFocus();return
+            self.message(tr('Введи шесть цифр HEX, например #00AACC'));self.edit.setFocus();return
         if self.dbar is not None:self.dedit.editingFinished.emit()
         new=deepcopy(self.data);cap=self.cap
         fields=self.diff()
@@ -664,18 +666,18 @@ class Window(QWidget):
             fields.add('led')
         if not cap['modes']:fields.discard('led')
         if cap['direct'] and self.prefs.get('applied_rgb') and fields.intersection({'buttons','hz','steps'}):fields.add('led')
-        if not fields:self.message('Выберите цвет или эффект' if self.tab==2 else 'Нет изменений');return
+        if not fields:self.message(tr('Выберите цвет или эффект') if self.tab==2 else tr('Нет изменений'));return
         if cap['direct'] and 'led' in fields:
             self.prepare_light(new['led'])
         driver=fields-{'dpi','led'} if cap['direct'] else fields
         if 'buttons' in fields and [1,1] not in new['buttons']:
-            self.alert('Оставьте хотя бы одну левую кнопку.');return
-        if driver and not self.prompt('Память G102' if cap['direct'] else 'Запись через ratbagd','Записать изменения в профиль мыши? Это может изменить встроенную память. Во время записи не отключайте USB.'):return
+            self.alert(tr('Оставьте хотя бы одну левую кнопку.'));return
+        if driver and not self.prompt(tr('Память G102') if cap['direct'] else tr('Запись через ratbagd'),tr('Записать изменения в профиль мыши? Это может изменить встроенную память. Во время записи не отключайте USB.')):return
         if cap['direct'] and new['led'].get('smart'):
             if 'dpi' in fields:fields.add('led')
-            if 'led' in fields and not background_on() and not self.prompt('Smart RGB','Фоновая служба отключена. Цвет изменится при применении. Для реакции на кнопку DPI включите «Восстановление RGB». Продолжить?'):return
+            if 'led' in fields and not background_on() and not self.prompt('Smart RGB',tr('Фоновая служба отключена. Цвет изменится при применении. Для реакции на кнопку DPI включите «Восстановление RGB». Продолжить?')):return
         if cap['direct'] and 'led' in fields and not self.prefs.get('applied_rgb'):
-            if not self.prompt('Первое применение RGB','Если старый цвет задан другой программой, его нельзя прочитать и восстановить. Продолжить?'):return
+            if not self.prompt(tr('Первое применение RGB'),tr('Если старый цвет задан другой программой, его нельзя прочитать и восстановить. Продолжить?')):return
         self.write_changes(new,fields)
     def choose(self,b,items,callback,current):
         menu=QMenu(self)
@@ -692,7 +694,7 @@ class Window(QWidget):
         def invoke():
             if not self.busy:fn()
         return self.put(Btn(self,style,t,invoke,active,extra),x,y,w,h,side)
-    def choice(self,y,items,val,fn,x=42,w=410,h=49,other='Выбрать'):
+    def choice(self,y,items,val,fn,x=42,w=410,h=49,other=tr('Выбрать')):
         b=self.button(x,y,w,h,dict(items).get(val,other),lambda:self.choose(b,items,fn,val),'choice')
         return b
     def text(self,y,t,x=42,w=410,h=34,size=19,weight=500,c=FG,align=Qt.AlignmentFlag.AlignLeft):
@@ -715,7 +717,7 @@ class Window(QWidget):
                 o.setFont(font(19*s));o.setStyleSheet('QLineEdit{background:#0F1013;border:1px solid #44494F;border-radius:%dpx;color:#F4F7FA;selection-background-color:#35465E} QLineEdit:focus{border:1px solid #BED4EE}'%max(6,round(s*14)))
         self.update()
     def devicesMenu(self):
-        items=[(d['id'],self.title(d)) for d in self.devs]+[('reload','Обновить список')]
+        items=[(d['id'],self.title(d)) for d in self.devs]+[('reload',tr('Обновить список'))]
         def select(k):
             if k=='reload':self.reload()
             elif k==self.device['id']:self.setpage(0)
@@ -744,69 +746,70 @@ class Window(QWidget):
         if self.page==3 and (not self.device or not self.cap['direct'] or self.data['led']['mode'] not in (1,10)):self.page=0
         self.led=None;self.picker=None;self.dbar=None
         self.selectZone=None;self.zoneY=None;self.hoverZone=-1;self.targets={};self.hoverButton=-1;self.unsetCursor()
-        self.heading='Подключение'
+        self.heading=tr('Подключение')
         if self.device:
             self.led=self.data['led']
             if self.cap.get('readonly') and self.page not in (2,5):self.page=0;self.tab=2
-            self.deviceBtn=self.button(40,140,455,92,'Устройства',self.devicesMenu,'device',side='L')
-            self.deviceBtn.setToolTip(self.title(self.device)+' · Выбрать устройство или обновить подключение')
-            for n,(i,t,key) in enumerate([(2,'Подсветка','light'),(1,'Назначения','assign'),(0,'Чувствительность','dpi')]):
-                b=self.button(-248+165*n,0,158,97,('Подсветка','Кнопки','Сенсор')[n],lambda i=i:self.setpage(0,i),'nav',self.page in (0,3,4) and i==self.tab,key,'T')
+            self.deviceBtn=self.button(40,140,455,92,tr('Устройства'),self.devicesMenu,'device',side='L')
+            self.deviceBtn.setToolTip(self.title(self.device)+tr(' · Выбрать устройство или обновить подключение'))
+            for n,(i,t,key) in enumerate([(2,tr('Подсветка'),'light'),(1,tr('Назначения'),'assign'),(0,tr('Чувствительность'),'dpi')]):
+                b=self.button(-248+165*n,0,158,97,(tr('Подсветка'),tr('Кнопки'),tr('Сенсор'))[n],lambda i=i:self.setpage(0,i),'nav',self.page in (0,3,4) and i==self.tab,key,'T')
                 b.setToolTip(t)
                 if i==0 and not self.cap['dpis'] or i==1 and not self.data['buttons']:
-                    b.setEnabled(False);b.setToolTip('Драйвер не предоставил доступ')
-            items=[(k,k) for k in self.profiles]+[('', 'Создать профиль…')]
+                    b.setEnabled(False);b.setToolTip(tr('Драйвер не предоставил доступ'))
+            items=[(k,k) for k in self.profiles]+[('', tr('Создать профиль…'))]
             def showProfiles():self.choose(prof,items,lambda k:self.load_profile(k) if k else self.store_profile(True),self.label)
             pw=226
             prof=self.button(-pw-176,19,pw,58,self.label,showProfiles,'profile',side='W')
-            prof.setToolTip('Выбрать профиль · '+self.label)
+            prof.setToolTip(tr('Выбрать профиль · ')+self.label)
             if self.cap.get('readonly'):prof.hide()
-            for i,(name,key) in enumerate([('Профили','profiles'),('Настройки','settings')],1):
+            for i,(name,key) in enumerate([(tr('Профили'),'profiles'),(tr('Настройки'),'settings')],1):
                 b=self.button(-149+(i-1)*68,20,57,57,name,lambda i=i:self.setpage(0 if self.page==i else i),'icon',self.page==i,key,'W')
                 b.setToolTip(name)
                 if i==1 and self.cap.get('readonly'):b.hide()
             if self.page==0:
                 enabled=[self.sensitivity,self.buttons,self.lighting][self.tab]()
                 if enabled:
-                    self.button(41,908,157,58,'Отменить',self.cancel,'link')
-                    self.applyBtn=self.button(226,908,227,58,'Применить',self.apply,'apply')
-                    self.applyBtn.setToolTip('Применить изменения ко всем разделам  ·  Ctrl+Enter')
+                    self.button(41,908,157,58,tr('Отменить'),self.cancel,'link')
+                    self.applyBtn=self.button(226,908,227,58,tr('Применить'),self.apply,'apply')
+                    self.applyBtn.setToolTip(tr('Применить изменения ко всем разделам  ·  Ctrl+Enter'))
             elif self.page==1:self.profiles_ui()
             elif self.page==5:self.inspector()
             elif self.page==4:self.zone_tools()
             elif self.page==3 and self.cap['direct'] and self.led['mode'] in (1,10):self.calibration()
             else:self.settings()
             if self.data['dpi'] and self.data['hz']:
-                self.stats=self.button(-171,908,342,58,'DPI и частота опроса',lambda:self.setpage(0,0),'stats',side='C')
-                self.stats.setToolTip('Настроить чувствительность')
+                self.stats=self.button(-171,908,342,58,tr('DPI и частота опроса'),lambda:self.setpage(0,0),'stats',side='C')
+                self.stats.setToolTip(tr('Настроить чувствительность'))
         else:
-            self.note(255,'Подключите мышь Logitech по USB,','через приёмник или Bluetooth.')
+            self.note(255,tr('Подключите мышь Logitech по USB,'),tr('через приёмник или Bluetooth.'))
             if self.error:
-                self.note(355,'Не удалось получить доступ.','Переподключите USB после установки.')
-                self.button(42,432,410,48,'Подробности',lambda:self.alert(self.error))
-            self.button(42,535,410,56,'Повторить поиск',self.reload,'apply')
+                self.note(355,tr('Не удалось получить доступ.'),tr('Переподключите USB после установки.'))
+                self.button(42,432,410,48,tr('Подробности'),lambda:self.alert(self.error))
+            self.button(42,535,410,56,tr('Повторить поиск'),self.reload,'apply')
+            self.languageControl(686)
         self.refreshMarkers()
         self.place()
         if getattr(self,'intro',None) is not None:self.intro.raise_()
     def cancel(self):
-        self.previousZones=None;self.data=deepcopy(self.base);self.label=self.prefs.get('name','Рабочий стол');self.zone=0;self.rebuild()
+        self.previousZones=None;self.data=deepcopy(self.base);self.label=self.prefs.get('name',tr('Рабочий стол'));self.zone=0;self.rebuild()
     def export_file(self):
         try:
             known=not self.cap['direct'] or bool(self.prefs.get('applied_rgb')) or 'led' in self.diff()
             blob=pf.pack(self.label,self.device,self.cap,self.base,self.data,known)
-            path,_=QFileDialog.getSaveFileName(self,'Экспорт профиля',self.label+'.mica','Micaform (*.mica)')
+            path,_=QFileDialog.getSaveFileName(self,tr('Экспорт профиля'),self.label+'.mica','Micaform (*.mica)')
             if not path:return
             if not path.lower().endswith('.mica'):
                 path+='.mica'
-                if Path(path).exists() and not self.prompt('Заменить файл?',path):return
+                if Path(path).exists() and not self.prompt(tr('Заменить файл?'),path):return
             atomic_write(Path(path),blob)
-            self.message('Профиль экспортирован' if known else 'Экспортировано без неизвестного RGB')
+            self.message(tr('Профиль экспортирован') if known else tr('Экспортировано без неизвестного RGB'))
         except Exception as e:self.alert(e)
     def import_file(self):
-        path,_=QFileDialog.getOpenFileName(self,'Импорт профиля','','Micaform (*.mica)')
+        path,_=QFileDialog.getOpenFileName(self,tr('Импорт профиля'),'','Micaform (*.mica)')
         if not path:return
         try:
-            if not Path(path).is_file():raise ValueError('Выберите файл .mica')
+            if not Path(path).is_file():raise ValueError(tr('Выберите файл .mica'))
             with open(path,'rb') as f:
                 name,data=pf.unpack(f.read(pf.LIMIT+1),self.device,self.cap,self.base)
             if not self.discard():return
@@ -814,25 +817,25 @@ class Window(QWidget):
             if not self.commit_profiles({**self.profiles,name:deepcopy(data)},name):return
             self.label=name;self.data=data;self.zone=0;self.offset=0;self.previousZones=None
             self.setpage(0,self.edit_tab())
-            self.message('Импортировано  ·  проверьте настройки и нажмите «Применить»')
+            self.message(tr('Импортировано  ·  проверьте настройки и нажмите «Применить»'))
         except Exception as e:self.alert(e)
     def profiles_ui(self):
-        self.heading='Профили'
-        self.text(219,'Текущий профиль',size=18,c=MUT)
-        self.text(219,str(len(self.profiles))+' сохранено',size=17,c=MUT,align=Qt.AlignmentFlag.AlignRight)
-        items=[(k,k) for k in self.profiles]+[('', 'Создать профиль…')]
+        self.heading=tr('Профили')
+        self.text(219,tr('Текущий профиль'),size=18,c=MUT)
+        self.text(219,str(len(self.profiles))+tr(' сохранено'),size=17,c=MUT,align=Qt.AlignmentFlag.AlignRight)
+        items=[(k,k) for k in self.profiles]+[('', tr('Создать профиль…'))]
         self.choice(264,items,self.label,lambda k:self.load_profile(k) if k else self.store_profile(True),h=52,other=self.label)
-        self.button(42,333,199,50,'Сохранить',self.store_profile,'apply')
-        self.button(253,333,199,50,'Создать копию',lambda:self.store_profile(True))
-        self.button(42,393,199,45,'Переименовать',self.rename_profile,'link').setEnabled(self.label in self.profiles)
-        self.button(253,393,199,45,'Удалить',self.remove_profile,'link').setEnabled(self.label in self.profiles)
-        self.text(471,'Обмен профилями',size=23,weight=600)
+        self.button(42,333,199,50,tr('Сохранить'),self.store_profile,'apply')
+        self.button(253,333,199,50,tr('Создать копию'),lambda:self.store_profile(True))
+        self.button(42,393,199,45,tr('Переименовать'),self.rename_profile,'link').setEnabled(self.label in self.profiles)
+        self.button(253,393,199,45,tr('Удалить'),self.remove_profile,'link').setEnabled(self.label in self.profiles)
+        self.text(471,tr('Обмен профилями'),size=23,weight=600)
         self.text(471,'.mica',size=18,weight=600,c=A,align=Qt.AlignmentFlag.AlignRight)
-        self.note(519,'DPI, кнопки и подсветка для той же модели.','Импорт не меняет настройки мыши.')
-        self.button(42,601,199,51,'Импорт',self.import_file)
-        self.button(253,601,199,51,'Экспорт',self.export_file)
+        self.note(519,tr('DPI, кнопки и подсветка для той же модели.'),tr('Импорт не меняет настройки мыши.'))
+        self.button(42,601,199,51,tr('Импорт'),self.import_file)
+        self.button(253,601,199,51,tr('Экспорт'),self.export_file)
         self.text(697,'Safe Mode',size=23,weight=600)
-        self.text(697,'Включён',c=GREEN,size=17,align=Qt.AlignmentFlag.AlignRight)
+        self.text(697,tr('Включён'),c=GREEN,size=17,align=Qt.AlignmentFlag.AlignRight)
         paths=pf.history(FILE.parent,self.device)
         if paths:
             def stamp(path):return time.strftime('%d.%m.%Y   ·   %H:%M:%S',time.localtime(int(path.stem)/1e9))
@@ -842,32 +845,32 @@ class Window(QWidget):
             self.choice(759,[(v,stamp(v)) for v in paths],path,select)
             try:
                 entry=pf.get_snapshot(path,self.device,self.cap)
-                source={'saved':'RGB из последней настройки приложения','native':'RGB под управлением мыши','unknown':'Предыдущий цвет неизвестен','device':'RGB из профиля устройства'}[entry['rgb']]
-                self.note(824,source if 'led' in entry['fields'] else 'Вернутся только изменённые параметры.')
-            except Exception:self.note(824,'Эта копия недоступна.')
+                source={'saved':tr('RGB из последней настройки приложения'),'native':tr('RGB под управлением мыши'),'unknown':tr('Предыдущий цвет неизвестен'),'device':tr('RGB из профиля устройства')}[entry['rgb']]
+                self.note(824,source if 'led' in entry['fields'] else tr('Вернутся только изменённые параметры.'))
+            except Exception:self.note(824,tr('Эта копия недоступна.'))
         else:
-            self.note(765,'Перед записью сохраним настройки.','Здесь появятся последние 10 копий.')
-        self.button(42,893,410,56,'Восстановить из копии',lambda:self.undo_profile(path),'apply').setEnabled(bool(paths))
+            self.note(765,tr('Перед записью сохраним настройки.'),tr('Здесь появятся последние 10 копий.'))
+        self.button(42,893,410,56,tr('Восстановить из копии'),lambda:self.undo_profile(path),'apply').setEnabled(bool(paths))
     def undo_profile(self,path):
         try:
             r=pf.get_snapshot(path,self.device,self.cap)
             s=r['settings']
             fields=set(r['fields'])
             if r['rgb']=='unknown':fields.discard('led')
-            if not fields:raise ValueError('До этой записи цвет был неизвестен. Других изменений нет.')
-            names=dict(dpi=str(s['dpi'])+' DPI',hz=str(s['hz'])+' Гц',buttons='назначения кнопок',steps='ступени DPI',led='подсветку')
+            if not fields:raise ValueError(tr('До этой записи цвет был неизвестен. Других изменений нет.'))
+            names=dict(dpi=str(s['dpi'])+' DPI',hz=str(s['hz'])+tr(' Гц'),buttons=tr('назначения кнопок'),steps=tr('ступени DPI'),led=tr('подсветку'))
             note=', '.join(names[k] for k in sorted(fields))
             if 'led' in fields:
-                note+='\n'+{'saved':'RGB из последней настройки приложения.','native':'Управление RGB вернётся мыши.','device':'RGB из профиля устройства.'}[r['rgb']]
-            elif 'led' in r['fields']:note+='\nНеизвестный RGB пропускается.'
-            if self.diff():note+='\nНесохранённые правки будут отменены.'
-            if not self.prompt('Safe Mode','Восстановить '+note+'\n\nТекущее состояние тоже сохраним. Не отключайте мышь.'):return
+                note+='\n'+{'saved':tr('RGB из последней настройки приложения.'),'native':tr('Управление RGB вернётся мыши.'),'device':tr('RGB из профиля устройства.')}[r['rgb']]
+            elif 'led' in r['fields']:note+=tr('\nНеизвестный RGB пропускается.')
+            if self.diff():note+=tr('\nНесохранённые правки будут отменены.')
+            if not self.prompt('Safe Mode',tr('Восстановить ')+note+tr('\n\nТекущее состояние тоже сохраним. Не отключайте мышь.')):return
             self.write_changes(deepcopy(self.base),fields,path)
         except Exception as e:self.alert(e)
     def write_changes(self,new,fields,restore=None):
         d,cap,base=self.device,self.cap,deepcopy(self.base)
         saved=deepcopy(self.prefs.get('applied_rgb'))
-        self.message('Восстановление…' if restore else 'Сохранение копии и применение…')
+        self.message(tr('Восстановление…') if restore else tr('Сохранение копии и применение…'))
         for widget,*_ in self.widgets:widget.setEnabled(False)
         def work():return pf.transfer(FILE.parent,d,cap,base,new,set(fields),saved,restore)
         def finish(result):
@@ -877,63 +880,63 @@ class Window(QWidget):
             if 'led' in changed:
                 self.prefs['last']=deepcopy(self.base['led'])
                 if cap['direct']:self.prefs['applied_rgb']=deepcopy(self.base['led'])
-            if restore:self.label=pf.unique_name('Восстановлено',self.profiles)
+            if restore:self.label=pf.unique_name(tr('Восстановлено'),self.profiles)
             self.prefs['name']=self.label
             self.profiles[self.label]=deepcopy(self.data)
             saved_ok=self.save();self.rebuild()
-            if not saved_ok:self.message('Применено только на мыши');return
-            if restore:self.message('Настройки из копии восстановлены')
-            elif changed=={'led'}:self.message('RGB отправлен'+('  ·  '+ROUTES[route] if route else ''))
-            else:self.message('Настройки применены  ·  копия сохранена')
+            if not saved_ok:self.message(tr('Применено только на мыши'));return
+            if restore:self.message(tr('Настройки из копии восстановлены'))
+            elif changed=={'led'}:self.message(tr('RGB отправлен')+('  ·  '+ROUTES[route] if route else ''))
+            else:self.message(tr('Настройки применены  ·  копия сохранена'))
         def fail(e):
             self.backup_path=None;self.rebuild();self.message('');self.alert(e)
         self.run(work,finish,fail)
     def inspector(self):
-        self.heading='Устройство'
+        self.heading=tr('Устройство')
         c=self.cap
         self.text(220,self.title(self.device),size=22,weight=600,c=A)
-        self.note(266,self.device['model'].upper(),connection(self.device)+'   ·   '+('HID++' if c['direct'] else 'ratbagd' if c.get('profile') else 'Нет драйвера'))
-        self.text(351,'Прошивка',c=MUT)
+        self.note(266,self.device['model'].upper(),connection(self.device)+'   ·   '+('HID++' if c['direct'] else 'ratbagd' if c.get('profile') else tr('Нет драйвера')))
+        self.text(351,tr('Прошивка'),c=MUT)
         self.text(351,self.fw,x=182,w=270,align=Qt.AlignmentFlag.AlignRight)
-        self.text(402,'Доступно',c=MUT)
-        self.text(402,f"Кнопки   {len(self.base['buttons'])}    ·    Зоны RGB   {c['zones']}",x=158,w=294,align=Qt.AlignmentFlag.AlignRight)
-        self.text(464,'Частота опроса',size=22,weight=600)
-        self.note(518,'Задано в мыши    '+(str(self.base['hz'])+' Гц' if self.base['hz'] else 'Нет данных'),self.measured)
+        self.text(402,tr('Доступно'),c=MUT)
+        self.text(402,tr('Кнопки   {}    ·    Зоны RGB   {}').format(len(self.base['buttons']), c['zones']),x=158,w=294,align=Qt.AlignmentFlag.AlignRight)
+        self.text(464,tr('Частота опроса'),size=22,weight=600)
+        self.note(518,tr('Задано в мыши    ')+(str(self.base['hz'])+tr(' Гц') if self.base['hz'] else tr('Нет данных')),self.measured)
         if c['direct']:
-            self.button(42,603,410,50,'Измерить за 4 секунды',self.measure)
-            self.note(668,'Двигайте мышь кругами во время теста.')
-        self.text(732,'Встроенная память',size=22,weight=600)
+            self.button(42,603,410,50,tr('Измерить за 4 секунды'),self.measure)
+            self.note(668,tr('Двигайте мышь кругами во время теста.'))
+        self.text(732,tr('Встроенная память'),size=22,weight=600)
         if c['direct'] and c['profile']:
-            self.note(782,'Кнопки, ступени DPI и частота — в мыши.','Текущий DPI и цвет задаёт приложение.')
-        else:self.note(782,'Тип хранения драйвер не сообщил.')
-        self.button(42,905,410,53,'Назад',lambda:self.setpage(2))
+            self.note(782,tr('Кнопки, ступени DPI и частота — в мыши.'),tr('Текущий DPI и цвет задаёт приложение.'))
+        else:self.note(782,tr('Тип хранения драйвер не сообщил.'))
+        self.button(42,905,410,53,tr('Назад'),lambda:self.setpage(2))
     def inspect_device(self):
-        self.measured='Пик за 0,5 с    —' if self.cap['direct'] else 'Измерение недоступно'
-        self.fw='Запрос…'
+        self.measured=tr('Пик за 0,5 с    —') if self.cap['direct'] else tr('Измерение недоступно')
+        self.fw=tr('Запрос…')
         self.setpage(5)
         def show(v):self.fw=v;self.rebuild()
-        self.run(lambda:hw.firmware(self.device),show,lambda e:show('Нет данных'))
+        self.run(lambda:hw.firmware(self.device),show,lambda e:show(tr('Нет данных')))
     def measure(self):
-        self.measured='Двигайте мышь по кругу…';self.rebuild()
+        self.measured=tr('Двигайте мышь по кругу…');self.rebuild()
         def show(v):self.measured=v;self.rebuild()
-        def error(e):show('Нет результата');self.alert(e)
-        self.run(lambda:hw.report_rate(self.device),lambda hz:show(f'Пик за 0,5 с    ≈ {hz} Гц'),error)
+        def error(e):show(tr('Нет результата'));self.alert(e)
+        self.run(lambda:hw.report_rate(self.device),lambda hz:show(tr('Пик за 0,5 с    ≈ {} Гц').format(hz)),error)
     def dpi_match(self):
         dlg=QDialog(self);dlg.setWindowTitle('DPI Match')
         form=QFormLayout(dlg);form.setContentsMargins(25,22,25,22);form.setSpacing(15)
-        form.addRow(QLabel('Укажите измеренный DPI обоих сенсоров.\nДля новой мыши используйте замер при известной настройке.'))
+        form.addRow(QLabel(tr('Укажите измеренный DPI обоих сенсоров.\nДля новой мыши используйте замер при известной настройке.')))
         old,nominal,actual=[QSpinBox() for _ in range(3)]
         label=QLabel()
         def result():
             target=old.value()*nominal.value()/actual.value()
             value=min(self.cap['dpis'],key=lambda x:abs(x-target))
-            label.setText(f'Ближайшая ступень   {value} DPI     ·     ошибка {(value/target-1)*100:+.2f}%')
+            label.setText(tr('Ближайшая ступень   {} DPI     ·     ошибка {:+.2f}%').format(value, (value / target - 1) * 100))
             return value
-        for title,box in zip(['Старая мышь, замер','Новая мышь, задано','Новая мышь, замер'],(old,nominal,actual)):
+        for title,box in zip([tr('Старая мышь, замер'),tr('Новая мышь, задано'),tr('Новая мышь, замер')],(old,nominal,actual)):
             box.setRange(1,200000);box.setValue(self.data['dpi']);box.valueChanged.connect(result)
             form.addRow(title,box)
         form.addRow(label);result()
-        ok=QPushButton('Подставить в настройки');ok.clicked.connect(dlg.accept);form.addRow(ok)
+        ok=QPushButton(tr('Подставить в настройки'));ok.clicked.connect(dlg.accept);form.addRow(ok)
         if dlg.exec():self.change('dpi',result())
         dlg.deleteLater()
     def smart_rgb(self):
@@ -942,76 +945,92 @@ class Window(QWidget):
         table=deepcopy(led.get('smart',{}))
         dlg=QDialog(self);dlg.setWindowTitle('Smart RGB')
         form=QFormLayout(dlg);form.setContentsMargins(24,22,24,22);form.setSpacing(12)
-        form.addRow(QLabel('Цвет для каждого DPI   ·   G102 LIGHTSYNC\nБез привязки используется обычный эффект.\nДля смены цвета кнопкой нужна фоновая служба.'))
+        form.addRow(QLabel(tr('Цвет для каждого DPI   ·   G102 LIGHTSYNC\nБез привязки используется обычный эффект.\nДля смены цвета кнопкой нужна фоновая служба.')))
         def row(n):
             key=str(n);btn=QPushButton();btn.setMinimumWidth(166)
             def refresh():
                 c=table.get(key)
-                btn.setText(c or 'Выбрать цвет')
+                btn.setText(c or tr('Выбрать цвет'))
                 fg='#101820' if c and QColor(c).lightnessF()>.5 else '#fff'
                 btn.setStyleSheet('background-color:'+c+';color:'+fg+';padding:6px;border-radius:9px;' if c else '')
             def edit():
-                color=QColorDialog.getColor(QColor(table.get(key,A)),dlg,'Цвет для '+key+' DPI',QColorDialog.ColorDialogOption.DontUseNativeDialog)
+                color=QColorDialog.getColor(QColor(table.get(key,A)),dlg,tr('Цвет для ')+key+' DPI',QColorDialog.ColorDialogOption.DontUseNativeDialog)
                 if color.isValid():table[key]=color.name().upper();refresh()
             btn.clicked.connect(edit);refresh()
-            clear=QPushButton('Сбросить')
+            clear=QPushButton(tr('Сбросить'))
             def reset():table.pop(key,None);refresh()
             clear.clicked.connect(reset)
             line=QHBoxLayout();line.addWidget(btn);line.addWidget(clear)
             form.addRow(key+' DPI',line)
         for n in sorted(set(levels)|{int(k) for k in table}):row(n)
         if not background_on():
-            button=QPushButton('Включить фоновое восстановление RGB')
+            button=QPushButton(tr('Включить фоновое восстановление RGB'))
             def enable():
-                try:background_set(True);button.setEnabled(False);button.setText('Служба включена')
+                try:background_set(True);button.setEnabled(False);button.setText(tr('Служба включена'))
                 except Exception as e:self.alert(e)
             button.clicked.connect(enable);form.addRow(button)
-        save=QPushButton('Готово');save.clicked.connect(dlg.accept);form.addRow(save)
+        save=QPushButton(tr('Готово'));save.clicked.connect(dlg.accept);form.addRow(save)
         if dlg.exec():
             if table:
                 led['smart']=table
                 if led['mode']==-1:led['mode']=1
             else:led.pop('smart',None)
-            self.rebuild();self.message('Для записи нажмите «Применить»')
+            self.rebuild();self.message(tr('Для записи нажмите «Применить»'))
         dlg.deleteLater()
+    def languageControl(self,y):
+        items=[('auto',tr('Системный')),('en','English'),('ru','Русский')]
+        def select(code):
+            if code == i18n.preference():return
+            try:
+                i18n.PREFERENCE.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+                atomic_write(i18n.PREFERENCE,code.encode('ascii'))
+            except OSError as exc:
+                self.alert(exc)
+                return
+            self.rebuild()
+            self.message(tr('Перезапустите Micaform для смены языка.'))
+        self.text(y,tr('Язык'),w=174,h=48)
+        self.choice(y,items,i18n.preference(),select,x=217,w=235,h=48)
+
     def settings(self):
-        self.heading='Настройки'
+        self.heading=tr('Настройки')
         def snow():
             previous=self.conf.get('menu_snow',True)
             self.conf['menu_snow']=not previous
             if not self.save():self.conf['menu_snow']=previous
             self.syncSnow();self.rebuild()
-        self.text(205,'Снег в меню')
-        self.button(392,206,60,32,'Снег в меню',snow,'switch',self.conf.get('menu_snow',True))
-        self.text(256,'Анимация интерфейса и RGB')
+        self.text(205,tr('Снег в меню'))
+        self.button(392,206,60,32,tr('Снег в меню'),snow,'switch',self.conf.get('menu_snow',True))
+        self.text(256,tr('Анимация интерфейса и RGB'))
         def toggle():
             self.conf['animate']=not self.conf.get('animate',True);self.save();self.rebuild()
-        self.button(392,258,60,32,'Анимация',toggle,'switch',self.conf.get('animate',True))
+        self.button(392,258,60,32,tr('Анимация'),toggle,'switch',self.conf.get('animate',True))
         if self.cap['direct']:
-            self.text(319,'Восстановление RGB')
-            self.button(392,319,60,32,'Восстановление RGB',self.startup,'switch',background_on())
-            self.note(358,'При входе и подключении мыши.','Нужно для Smart RGB в фоне.')
-            self.text(438,'Отправлять зоны по одной')
-            self.button(392,437,60,32,'Отправлять зоны по одной',self.switch_method,'switch',self.transport()=='single')
-            self.note(474,'Нажмите «Применить» в разделе «Подсветка».')
-        self.text(525,'Подключение',size=22,weight=600)
-        self.note(582,self.device['model'].upper(),('HID++  •  '+self.device['direct'][0] if self.cap['direct'] else ('Только обнаружение' if self.cap.get('readonly') else 'ratbagd  •  D-Bus')),
-                  ('Настройки недоступны' if self.cap.get('readonly') else f"{self.base['dpi']} DPI    •    {self.base['hz']} Гц    •    RGB-зон  {self.cap['zones']}"),'Профиль мыши  •  '+('доступен' if self.cap['profile'] else 'недоступен'))
-        self.button(42,741,199,51,'Инспектор',self.inspect_device)
-        self.button(253,741,199,51,'Обновить',self.reload)
-        if self.cap.get('note'):self.button(42,814,410,48,'Ошибка драйвера',lambda:self.alert(self.cap['note']))
-        self.note(890,'Micaform  0.0.1    ·    Linux','Независимое приложение для Logitech')
+            self.text(319,tr('Восстановление RGB'))
+            self.button(392,319,60,32,tr('Восстановление RGB'),self.startup,'switch',background_on())
+            self.note(358,tr('При входе и подключении мыши.'),tr('Нужно для Smart RGB в фоне.'))
+            self.text(438,tr('Отправлять зоны по одной'))
+            self.button(392,437,60,32,tr('Отправлять зоны по одной'),self.switch_method,'switch',self.transport()=='single')
+            self.note(474,tr('Нажмите «Применить» в разделе «Подсветка».'))
+        self.text(525,tr('Подключение'),size=22,weight=600)
+        self.note(582,self.device['model'].upper(),('HID++  •  '+self.device['direct'][0] if self.cap['direct'] else (tr('Только обнаружение') if self.cap.get('readonly') else 'ratbagd  •  D-Bus')),
+                  (tr('Настройки недоступны') if self.cap.get('readonly') else tr('{} DPI    •    {} Гц    •    RGB-зон  {}').format(self.base['dpi'], self.base['hz'], self.cap['zones'])),tr('Профиль мыши  •  ')+(tr('доступен') if self.cap['profile'] else tr('недоступен')))
+        self.button(42,741,199,51,tr('Инспектор'),self.inspect_device)
+        self.button(253,741,199,51,tr('Обновить'),self.reload)
+        if self.cap.get('note'):self.button(42,814,410,48,tr('Ошибка драйвера'),lambda:self.alert(self.cap['note']))
+        self.languageControl(877)
+        self.note(937,'Micaform  0.0.2    ·    Linux')
     def change(self,key,val):
         self.data[key]=val;self.rebuild()
     def sensitivity(self):
-        self.heading='Чувствительность'
+        self.heading=tr('Чувствительность')
         c=self.cap;d=self.data;ls=c['dpis']
         if not ls:
-            self.note(260,'Драйвер не предоставляет доступ к DPI.');return False
+            self.note(260,tr('Драйвер не предоставляет доступ к DPI.'));return False
         self.text(304,'DPI',size=17,weight=600,c=MUT,align=Qt.AlignmentFlag.AlignCenter)
         self.dedit=self.put(QLineEdit(str(d['dpi']),self),102,228,290,84)
-        self.dedit.setAccessibleName('Текущий DPI')
-        self.dedit.setToolTip('Введите значение или переместите ползунок')
+        self.dedit.setAccessibleName(tr('Текущий DPI'))
+        self.dedit.setToolTip(tr('Введите значение или переместите ползунок'))
         presets=[]
         self.dedit.setAlignment(Qt.AlignmentFlag.AlignCenter);self.dedit.setValidator(QIntValidator(0,999999,self.dedit))
         def slide(v):
@@ -1025,7 +1044,7 @@ class Window(QWidget):
             v=int(self.dedit.text()) if self.dedit.text().isdecimal() else d['dpi']
             n=min(range(len(ls)),key=lambda i:abs(ls[i]-v))
             self.dbar.setValue(n);slide(n)
-            if ls[n]!=v:self.message(f'Ближайшее доступное значение — {ls[n]} DPI')
+            if ls[n]!=v:self.message(tr('Ближайшее доступное значение — {} DPI').format(ls[n]))
         self.dedit.editingFinished.connect(typed)
         self.dbar=self.put(Bar(self,len(ls)-1,min(range(len(ls)),key=lambda i:abs(ls[i]-d['dpi'])),slide),42,366,410,38)
         self.text(397,str(ls[0]),size=16,c=MUT);self.text(397,str(ls[-1]),size=16,c=MUT,align=Qt.AlignmentFlag.AlignRight)
@@ -1035,58 +1054,58 @@ class Window(QWidget):
             b=self.button(42+w*i,449,w-6,47,str(v),lambda v=v:self.change('dpi',v),'normal',d['dpi']==v)
             presets.append((b,v))
         if c['rates'] and c['profile']:
-            self.text(533,'Частота опроса',c=MUT)
-            self.choice(524,[(v,str(v)+' Гц') for v in c['rates']],d['hz'],lambda v:self.change('hz',v),251,201,52)
+            self.text(533,tr('Частота опроса'),c=MUT)
+            self.choice(524,[(v,str(v)+tr(' Гц')) for v in c['rates']],d['hz'],lambda v:self.change('hz',v),251,201,52)
         if c['profile'] and c.get('stages') and d['steps']:
-            self.text(614,'Ступени кнопки DPI',c=MUT)
+            self.text(614,tr('Ступени кнопки DPI'),c=MUT)
             def setstep(i,v):d['steps'][i]=v;self.rebuild()
             stages=d['steps'][:5]
             for i,v in enumerate(stages):
                 w=416/len(stages)
                 opts=c['stage_options'][i] if not c['direct'] and c.get('stage_options') else c['stages']
-                choices=([(0,'Выкл.')] if c['can_off'][i] else [])+[(x,str(x)) for x in opts]
-                b=self.choice(671,choices,v,lambda val,i=i:setstep(i,val),42+w*i,w-6,51,str(v) if v else 'Выкл.')
+                choices=([(0,tr('Выкл.'))] if c['can_off'][i] else [])+[(x,str(x)) for x in opts]
+                b=self.choice(671,choices,v,lambda val,i=i:setstep(i,val),42+w*i,w-6,51,str(v) if v else tr('Выкл.'))
                 b.style='stage'
-                b.setToolTip(f'Ступень {i+1} · Изменить значение DPI')
-                b.setAccessibleName(f'Ступень {i+1}, {b.text()}')
-        self.text(768,'Инструменты',c=MUT)
+                b.setToolTip(tr('Ступень {} · Изменить значение DPI').format(i + 1))
+                b.setAccessibleName(tr('Ступень {}, {}').format(i + 1, b.text()))
+        self.text(768,tr('Инструменты'),c=MUT)
         self.button(42,816,201,49,'DPI Match',self.dpi_match)
         if c['direct'] and 1 in c['modes']:
             self.button(251,816,201,49,'Smart RGB',self.smart_rgb,active=bool(self.led.get('smart')))
         return True
     def buttons(self):
-        self.heading='Назначения кнопок'
+        self.heading=tr('Назначения кнопок')
         vals=self.data['buttons']
         if not vals:
-            self.note(263,'Нет доступа к кнопкам.','Обновите подключение.');return False
+            self.note(263,tr('Нет доступа к кнопкам.'),tr('Обновите подключение.'));return False
         def change(i,v):vals[i]=list(v);self.rebuild()
         for row,i in enumerate(range(self.offset,min(len(vals),self.offset+6))):
             y=213+row*99
-            label=BTN[i] if self.cap['direct'] and i<len(BTN) else 'Кнопка '+str(i+1)
+            label=BTN[i] if self.cap['direct'] and i<len(BTN) else tr('Кнопка ')+str(i+1)
             self.text(y,f'{i+1}     '+label,size=18,c=MUT)
             opts=[(k,v) for k,v in hw.KEYS.items() if k[0] in self.cap['allowed'][i]]
             current=tuple(vals[i]) if isinstance(vals[i][1],int) else None
-            b=self.choice(y+35,opts,current,lambda val,i=i:change(i,val),h=46,other='Особое действие')
+            b=self.choice(y+35,opts,current,lambda val,i=i:change(i,val),h=46,other=tr('Особое действие'))
             b.setAccessibleName(label)
             if self.cap['direct'] and i<6:self.targets[i]=b
             if current==(1,1) and vals.count([1,1])==1:
-                b.setEnabled(False);b.setToolTip('Сначала назначьте левый клик ещё одной кнопке')
+                b.setEnabled(False);b.setToolTip(tr('Сначала назначьте левый клик ещё одной кнопке'))
         if len(vals)>6:
             def more():self.offset=self.offset+6 if self.offset+6<len(vals) else 0;self.rebuild()
-            self.button(42,823,410,44,'Следующие кнопки',more)
-        else:self.note(829,'Выберите кнопку на схеме мыши.')
+            self.button(42,823,410,44,tr('Следующие кнопки'),more)
+        else:self.note(829,tr('Выберите кнопку на схеме мыши.'))
         return True
     def calibration(self):
         L=self.led
-        self.heading='Калибровка'
-        self.button(325,150,127,45,'Назад',lambda:self.setpage(0,2),'link')
+        self.heading=tr('Калибровка')
+        self.button(325,150,127,45,tr('Назад'),lambda:self.setpage(0,2),'link')
         split=L['mode']==1 and not L['sync']
         def render():
             cols=hw.static_colors(L)
             for i,tag in enumerate(tags):tag[1]='#'+cols[i].hex().upper()
             self.update()
         tags=[]
-        self.text(214,'Цвета зон после коррекции',size=18,c=MUT)
+        self.text(214,tr('Цвета зон после коррекции'),size=18,c=MUT)
         for i,col in enumerate(hw.static_colors(L)):
             tags.append(self.text(249,'#'+col.hex().upper(),42+i*140,130,38,21,600))
         def slider(row,key,name,lo,hi,initial):
@@ -1104,40 +1123,40 @@ class Window(QWidget):
             self.text(y,name,size=18,c=MUT)
             value=self.text(y,label(initial),340,112,34,19,600,FG,Qt.AlignmentFlag.AlignRight)
             self.put(Bar(self,hi-lo,initial-lo,adjust),42,y+32,410,36).setAccessibleName(name)
-        for i,name in enumerate(('Красный','Зелёный','Синий')):
+        for i,name in enumerate((tr('Красный'),tr('Зелёный'),tr('Синий'))):
             slider(i,i,name,0,150,L.get('balance',[100]*3)[i])
-        slider(3,'gamma','Гамма',100,250,L.get('gamma',100))
+        slider(3,'gamma',tr('Гамма'),100,250,L.get('gamma',100))
         if split:
-            slider(4,'white_trim','Приглушить белый',0,100,L.get('white_trim',0))
+            slider(4,'white_trim',tr('Приглушить белый'),0,100,L.get('white_trim',0))
             def flip():
                 if L.get('mirror'):L.pop('mirror')
                 else:L['mirror']=True
                 self.rebuild()
-            self.text(714,'Поменять края местами',size=18)
-            self.button(395,715,57,32,'Поменять края местами',flip,'switch',L.get('mirror',False))
-            self.text(764,'Проверить одну зону на 8 секунд',size=17,c=MUT)
-            for i,name in enumerate(('Левая','Центр','Правая')):
+            self.text(714,tr('Поменять края местами'),size=18)
+            self.button(395,715,57,32,tr('Поменять края местами'),flip,'switch',L.get('mirror',False))
+            self.text(764,tr('Проверить одну зону на 8 секунд'),size=17,c=MUT)
+            for i,name in enumerate((tr('Левая'),tr('Центр'),tr('Правая'))):
                 self.button(42+i*140,808,130,46,name,lambda i=i:self.preview(1<<i))
         else:
-            self.note(660,'Гамма меняет промежуточные оттенки.','Для проверки отдельных светодиодов','выбери постоянный цвет и отключи','синхронизацию зон.')
+            self.note(660,tr('Гамма меняет промежуточные оттенки.'),tr('Для проверки отдельных светодиодов'),tr('выбери постоянный цвет и отключи'),tr('синхронизацию зон.'))
         def reset():
             for key in ('balance','gamma','white_trim','mirror'):L.pop(key,None)
             self.rebuild()
-        self.button(42,908,164,58,'Сбросить',reset,'link')
-        self.button(226,908,227,58,'Применить',self.apply,'apply')
+        self.button(42,908,164,58,tr('Сбросить'),reset,'link')
+        self.button(226,908,227,58,tr('Применить'),self.apply,'apply')
     def zone_tools(self):
         L=self.led
-        self.heading='Три зоны'
-        self.button(325,150,127,45,'Назад',lambda:self.setpage(0,2),'link')
-        names=['Левая','Центр','Правая']
-        self.text(216,'Сохранить яркость зоны',c=MUT)
+        self.heading=tr('Три зоны')
+        self.button(325,150,127,45,tr('Назад'),lambda:self.setpage(0,2),'link')
+        names=[tr('Левая'),tr('Центр'),tr('Правая')]
+        self.text(216,tr('Сохранить яркость зоны'),c=MUT)
         chosen=L.get('focus',1)
         def select(n):
             L['focus']=n
             self.rebuild()
         for i,name in enumerate(names):
             self.button(42+i*140,260,130,49,name,lambda i=i:select(i),'normal',chosen==i)
-        self.text(330,'Приглушить остальные',size=18,c=MUT)
+        self.text(330,tr('Приглушить остальные'),size=18,c=MUT)
         strength=L.get('attenuation',0)
         value=self.text(330,str(strength)+'%',344,108,34,19,600,FG,Qt.AlignmentFlag.AlignRight)
         def adjust(v):
@@ -1146,28 +1165,28 @@ class Window(QWidget):
             value[1]=str(v)+'%'
             for row,c in zip(rows,hw.static_colors(L)):row[1]='#'+c.hex().upper()
             self.update()
-        self.put(Bar(self,100,strength,adjust),42,370,410,36).setAccessibleName('Приглушить остальные')
+        self.put(Bar(self,100,strength,adjust),42,370,410,36).setAccessibleName(tr('Приглушить остальные'))
         rows=[]
         for i,c in enumerate(hw.static_colors(L)):
             rows.append(self.text(419,'#'+c.hex().upper(),71+i*140,108,34,18,600))
-        self.text(476,'Передача RGB',c=MUT)
+        self.text(476,tr('Передача RGB'),c=MUT)
         def change(v):
             L['transport']=v
             self.rebuild()
         self.choice(516,list(ROUTES.items()),self.transport(),change)
-        self.text(597,'Проверка на мыши',size=21,weight=600)
-        self.text(635,'Выбери одну зону или пару на 8 секунд.',size=17,c=MUT)
+        self.text(597,tr('Проверка на мыши'),size=21,weight=600)
+        self.text(635,tr('Выбери одну зону или пару на 8 секунд.'),size=17,c=MUT)
         for i,name in enumerate(names):
             self.button(42+140*i,684,130,47,name,lambda i=i:self.preview(1<<i))
-        for i,(name,mask) in enumerate([('Л + Ц',3),('Л + П',5),('Ц + П',6)]):
+        for i,(name,mask) in enumerate([(tr('Л + Ц'),3),(tr('Л + П'),5),(tr('Ц + П'),6)]):
             b=self.button(42+140*i,740,130,47,name,lambda mask=mask:self.preview(mask))
-            b.setToolTip(' и '.join(names[n] for n in range(3) if mask&(1<<n)))
-        self.button(42,798,410,52,'Проверить все три',lambda:self.preview(7))
+            b.setToolTip(tr(' и ').join(names[n] for n in range(3) if mask&(1<<n)))
+        self.button(42,798,410,52,tr('Проверить все три'),lambda:self.preview(7))
         def reset():
             for k in ('focus','attenuation'):L.pop(k,None)
             L['transport']='auto';self.rebuild()
-        self.button(42,908,164,58,'Сбросить',reset,'link')
-        self.button(226,908,227,58,'Применить',self.apply,'apply')
+        self.button(42,908,164,58,tr('Сбросить'),reset,'link')
+        self.button(226,908,227,58,tr('Применить'),self.apply,'apply')
     def transport(self):
         return self.led.get('transport','single' if self.prefs.get('individual',self.led.get('individual')) else 'auto')
     def prepare_light(self,L):
@@ -1181,7 +1200,7 @@ class Window(QWidget):
         L.pop('smart',None)
         self.prepare_light(L)
         if not any(any(c) for c in hw.static_colors(L,mask)):
-            self.message('Для проверки выбери цвет и яркость зоны');return
+            self.message(tr('Для проверки выбери цвет и яркость зоны'));return
         saved=deepcopy(self.prefs.get('applied_rgb'))
         stop=threading.Event()
         self.testStop=stop
@@ -1190,7 +1209,7 @@ class Window(QWidget):
             with hw.link(dev) as h:
                 h.capabilities()
                 owner=h.cmd(h.rgb,5)[1]
-                if owner and not saved:raise IOError('Сначала примените свой цвет, чтобы его можно было восстановить.')
+                if owner and not saved:raise IOError(tr('Сначала примените свой цвет, чтобы его можно было восстановить.'))
                 try:
                     route=h.light(L,mask)
                     stop.wait(8)
@@ -1201,55 +1220,55 @@ class Window(QWidget):
         timer=QTimer(self)
         def tick():
             remaining=max(0,math.ceil(deadline-time.monotonic()))
-            self.status=f'Проверка подсветки   ·   {min(8,remaining)} с   ·   Esc для возврата' if remaining and not stop.is_set() else 'Восстановление подсветки…'
+            self.status=tr('Проверка подсветки   ·   {} с   ·   Esc для возврата').format(min(8, remaining)) if remaining and not stop.is_set() else tr('Восстановление подсветки…')
             self.update()
         self.notice.stop()
         timer.timeout.connect(tick);timer.start(125);tick()
         for widget,*_ in self.widgets:widget.setEnabled(False)
-        cancel=Btn(self,'apply','Завершить проверку',stop.set)
+        cancel=Btn(self,'apply',tr('Завершить проверку'),stop.set)
         self.put(cancel,42,908,410,58)
         self.place()
         def finish(route=None,error=None):
             timer.stop();timer.deleteLater()
             self.testStop=None;self.testMask=None
             self.rebuild()
-            self.message('' if error else 'Подсветка восстановлена  ·  '+ROUTES.get(route,'RGB'))
+            self.message('' if error else tr('Подсветка восстановлена  ·  ')+ROUTES.get(route,'RGB'))
             if error:self.alert(error)
         self.run(work,finish,lambda error:finish(error=error))
     def unavailable(self):
         c=self.cap
         readonly=c.get('readonly')
-        self.heading='Подключение' if readonly else 'Подсветка'
+        self.heading=tr('Подключение') if readonly else tr('Подсветка')
         if self.device.get('other'):
-            title='Эта мышь не поддерживается'
-            lines=['Micaform настраивает мыши Logitech.','Подключи мышь Logitech или выбери','её в списке устройств сверху.']
+            title=tr('Эта мышь не поддерживается')
+            lines=[tr('Micaform настраивает мыши Logitech.'),tr('Подключи мышь Logitech или выбери'),tr('её в списке устройств сверху.')]
         elif c.get('no_rgb'):
-            title='RGB не поддерживается'
-            lines=(['В этой модели нет RGB-подсветки.','Доступные настройки мыши','можно изменить в соседних разделах.'] if not readonly else ['В этой модели нет RGB-подсветки.','Драйвер также не предоставил','доступ к настройкам мыши.'])
+            title=tr('RGB не поддерживается')
+            lines=([tr('В этой модели нет RGB-подсветки.'),tr('Доступные настройки мыши'),tr('можно изменить в соседних разделах.')] if not readonly else [tr('В этой модели нет RGB-подсветки.'),tr('Драйвер также не предоставил'),tr('доступ к настройкам мыши.')])
         elif readonly:
-            title='Нет доступа к настройкам'
-            lines=['Linux видит мышь, но драйвер','не предоставил доступ к настройкам.','Мышью можно пользоваться как обычно.']
+            title=tr('Нет доступа к настройкам')
+            lines=[tr('Linux видит мышь, но драйвер'),tr('не предоставил доступ к настройкам.'),tr('Мышью можно пользоваться как обычно.')]
         else:
-            title='Подсветка недоступна'
-            lines=['Драйвер не передал данные о зонах.','Возможно, этой модели нужен','другой способ подключения.']
+            title=tr('Подсветка недоступна')
+            lines=[tr('Драйвер не передал данные о зонах.'),tr('Возможно, этой модели нужен'),tr('другой способ подключения.')]
         self.text(353,title,size=26,weight=600,h=45)
         self.note(420,*lines)
-        self.text(578,'Устройство',size=17,c=MUT)
+        self.text(578,tr('Устройство'),size=17,c=MUT)
         self.text(616,self.title(self.device),size=21,weight=600)
         self.text(655,connection(self.device)+'    ·    '+self.device['model'].split(':')[1].upper()+' : '+self.device['model'].split(':')[2].upper(),size=17,c=MUT)
         if readonly:
-            self.button(42,768,410,58,'Проверить подключение',self.reload,'apply')
-            if self.device.get('other'):self.button(42,848,410,51,'Выбрать устройство',self.devicesMenu,'link')
-            else:self.button(42,848,410,51,'Подробнее',self.details,'link')
+            self.button(42,768,410,58,tr('Проверить подключение'),self.reload,'apply')
+            if self.device.get('other'):self.button(42,848,410,51,tr('Выбрать устройство'),self.devicesMenu,'link')
+            else:self.button(42,848,410,51,tr('Подробнее'),self.details,'link')
         else:
-            if c['dpis']:self.button(42,768,410,58,'Настроить DPI',lambda:self.setpage(0,0),'apply')
-            if self.data['buttons']:self.button(42,848,410,51,'Назначить кнопки',lambda:self.setpage(0,1))
+            if c['dpis']:self.button(42,768,410,58,tr('Настроить DPI'),lambda:self.setpage(0,0),'apply')
+            if self.data['buttons']:self.button(42,848,410,51,tr('Назначить кнопки'),lambda:self.setpage(0,1))
         return False
     def details(self):
-        text='Для настройки нужен совместимый драйвер. Проверь подключение мыши и службу ratbagd. Если используется приёмник, разбуди мышь и обнови список.'
-        if ':c092:' in self.device['model']:text='Переподключи G102 к USB и обнови список устройств.'
+        text=tr('Для настройки нужен совместимый драйвер. Проверь подключение мыши и службу ratbagd. Если используется приёмник, разбуди мышь и обнови список.')
+        if ':c092:' in self.device['model']:text=tr('Переподключи G102 к USB и обнови список устройств.')
         if self.cap.get('note'):text+='\n\n'+self.cap['note'][:320]
-        QMessageBox.information(self,'Подключение',text)
+        QMessageBox.information(self,tr('Подключение'),text)
     def generic_mouse(self,p,w):
         d=self.device
         photo=d.get('photo') if d and 'photo' in d else hw.photo_for(d)
@@ -1288,11 +1307,11 @@ class Window(QWidget):
 
         p.restore()
     def lighting(self):
-        self.heading='Подсветка'
+        self.heading=tr('Подсветка')
         L=self.led;c=self.cap;mode=L['mode'];nz=c['zones']
         if not nz or not c['modes']:return self.unavailable()
         if mode in (1,10) and c['direct']:
-            self.button(317,150,140,45,'Калибровка',lambda:self.setpage(3),'link')
+            self.button(317,150,140,45,tr('Калибровка'),lambda:self.setpage(3),'link')
         def selectZone(i):
             if i<0:
                 if not L['sync']:
@@ -1310,26 +1329,26 @@ class Window(QWidget):
             if v not in (0,-1) and not L['brightness']:L['brightness']=65
             if v!=1:self.zone=0
             self.rebuild()
-        self.text(212,'Эффект',c=MUT)
+        self.text(212,tr('Эффект'),c=MUT)
         if L.get('smart'):
             self.button(272,203,180,45,'Smart RGB',self.smart_rgb,'link')
         if mode==1 and nz>1:
-            opts=['Все','Левая','Центр','Правая'] if c['direct'] else ['Все']+['Зона '+str(i+1) for i in range(nz)]
+            opts=[tr('Все'),tr('Левая'),tr('Центр'),tr('Правая')] if c['direct'] else [tr('Все')]+[tr('Зона ')+str(i+1) for i in range(nz)]
             if c['direct']:
                 self.selectZone=selectZone
-            self.text(320,'Зона',c=MUT)
+            self.text(320,tr('Зона'),c=MUT)
             if c['direct'] and not L['sync']:
-                self.button(262,313,190,43,'Настройка зон  ›',lambda:self.setpage(4),'link').setToolTip('Передача RGB, коррекция и проверка пар')
+                self.button(262,313,190,43,tr('Настройка зон  ›'),lambda:self.setpage(4),'link').setToolTip(tr('Передача RGB, коррекция и проверка пар'))
             self.zoneY=362
             w=402/len(opts)
             for i,t in enumerate(opts):
                 self.button(46+w*i,366,w,46,t,lambda i=i:selectZone(i-1),'zone',(-1 if L['sync'] else self.zone)==i-1,i-1)
         elif mode not in (0,-1):
-            self.text(325,'Зона',c=MUT)
-            self.text(366,'Вся мышь',size=20)
+            self.text(325,tr('Зона'),c=MUT)
+            self.text(366,tr('Вся мышь'),size=20)
         self.choice(251,[(m,n) for m,n in hw.EFFECTS.items() if m in c['modes']],mode,effect,h=53)
         if mode in (0,-1):
-            self.note(350,*(['После применения свет погаснет.'] if mode==0 else ['Вернуть управление подсветкой','встроенному профилю G102.']))
+            self.note(350,*([tr('После применения свет погаснет.')] if mode==0 else [tr('Вернуть управление подсветкой'),tr('встроенному профилю G102.')]))
             return True
         if mode in (1,10) and c['depth']:
             if mode==10:self.zone=0
@@ -1337,10 +1356,10 @@ class Window(QWidget):
             self.hsv=(max(0,co.hsvHueF()),1 if co.value()==0 else co.hsvSaturationF(),co.valueF())
             self.picker=self.put(Picker(self),41,443,412,167)
             self.hue=self.put(Picker(self,True),41,614,412,33)
-            self.chip=self.button(42,661,47,47,'Выбрать цвет',self.colorDialog,'chip',True,co)
-            self.chip.setToolTip('Открыть палитру')
+            self.chip=self.button(42,661,47,47,tr('Выбрать цвет'),self.colorDialog,'chip',True,co)
+            self.chip.setToolTip(tr('Открыть палитру'))
             self.edit=self.put(QLineEdit(co.name().upper(),self),99,661,142,47)
-            self.edit.setToolTip('Цвет предпросмотра в формате HEX. Мышь не передаёт текущий RGB.')
+            self.edit.setToolTip(tr('Цвет предпросмотра в формате HEX. Мышь не передаёт текущий RGB.'))
             self.edit.setMaxLength(7);self.edit.setAlignment(Qt.AlignmentFlag.AlignCenter)
             self.edit.setValidator(QRegularExpressionValidator(QRegularExpression('#?[a-fA-F0-9]{6}'),self.edit))
             self.edit.textEdited.connect(self.hexEdited)
@@ -1350,46 +1369,46 @@ class Window(QWidget):
                 chip.setToolTip(name+'  ·  '+v)
                 chip.setAccessibleName(name)
         else:
-            self.text(488,'Направление' if mode==4 else 'Предпросмотр')
+            self.text(488,tr('Направление') if mode==4 else tr('Предпросмотр'))
             if mode==4:
-                for i,t in enumerate(('Вправо','Влево')):
+                for i,t in enumerate((tr('Вправо'),tr('Влево'))):
                     def direction(v):L['reverse']=v;self.rebuild()
                     self.button(42+207*i,541,203,48,t,lambda i=i:direction(bool(i)),'normal',bool(i)==L['reverse'])
-            else:self.note(606,'Цвета меняются автоматически.')
+            else:self.note(606,tr('Цвета меняются автоматически.'))
         def brightness(v):
             L['brightness']=v;per[1]=str(v)+'%';self.update()
         if mode==1 and nz==3 and c['direct'] and not L['sync']:
-            self.text(721,'Яркость',w=115,size=18,c=MUT)
+            self.text(721,tr('Яркость'),w=115,size=18,c=MUT)
             per=self.text(721,str(L['brightness'])+'%',385,67,34,18,500,FG,Qt.AlignmentFlag.AlignRight)
-            self.put(Bar(self,100,L['brightness'],brightness),155,721,225,34).setAccessibleName('Общая яркость')
+            self.put(Bar(self,100,L['brightness'],brightness),155,721,225,34).setAccessibleName(tr('Общая яркость'))
             gain=L.get('zone_levels',[100]*3)[self.zone]
             def adjust(v):
                 levels=L.setdefault('zone_levels',[100]*3)
                 levels[self.zone]=v
                 if levels==[100]*3:L.pop('zone_levels',None)
                 value[1]=str(v)+'%';self.update()
-            self.text(769,['Левая','Центр','Правая'][self.zone],w=115,size=18,c=MUT)
+            self.text(769,[tr('Левая'),tr('Центр'),tr('Правая')][self.zone],w=115,size=18,c=MUT)
             value=self.text(769,str(gain)+'%',385,67,34,18,500,FG,Qt.AlignmentFlag.AlignRight)
             bar=self.put(Bar(self,100,gain,adjust),155,769,225,34)
-            bar.setAccessibleName('Яркость зоны')
-            bar.setToolTip('Яркость выбранной зоны относительно общей')
+            bar.setAccessibleName(tr('Яркость зоны'))
+            bar.setToolTip(tr('Яркость выбранной зоны относительно общей'))
         else:
-            self.text(728,'Яркость',c=MUT);per=self.text(728,str(L['brightness'])+'%',385,67,34,19,500,FG,Qt.AlignmentFlag.AlignRight)
-            self.put(Bar(self,100,L['brightness'],brightness),42,763,410,36).setAccessibleName('Яркость')
+            self.text(728,tr('Яркость'),c=MUT);per=self.text(728,str(L['brightness'])+'%',385,67,34,19,500,FG,Qt.AlignmentFlag.AlignRight)
+            self.put(Bar(self,100,L['brightness'],brightness),42,763,410,36).setAccessibleName(tr('Яркость'))
         if mode==1 and nz>1:
-            self.text(820,'Один цвет для всех зон',weight=400)
-            self.button(395,822,57,32,'Синхронизация зон',lambda:selectZone(0 if L['sync'] else -1),'switch',L['sync'])
+            self.text(820,tr('Один цвет для всех зон'),weight=400)
+            self.button(395,822,57,32,tr('Синхронизация зон'),lambda:selectZone(0 if L['sync'] else -1),'switch',L['sync'])
         elif mode in (10,3,4,14):
             def period(v):
-                L['period']=1000+v*500;dur[1]=f"{L['period']/1000:g} с";self.update()
-            self.text(806,'Период',c=MUT);dur=self.text(806,f"{L['period']/1000:g} с",376,76,34,19,600,FG,Qt.AlignmentFlag.AlignRight)
-            self.put(Bar(self,118,(L['period']-1000)//500,period),42,839,410,35).setAccessibleName('Период эффекта')
+                L['period']=1000+v*500;dur[1]=tr('{:g} с').format(L['period'] / 1000);self.update()
+            self.text(806,tr('Период'),c=MUT);dur=self.text(806,tr('{:g} с').format(L['period'] / 1000),376,76,34,19,600,FG,Qt.AlignmentFlag.AlignRight)
+            self.put(Bar(self,118,(L['period']-1000)//500,period),42,839,410,35).setAccessibleName(tr('Период эффекта'))
             if self.conf.get('animate',True):
                 self.liveEffect=True
                 if self.isVisible() and not self.isMinimized():self.anim.start(frameMs(self,60))
         return True
     def colorDialog(self):
-        c=QColorDialog.getColor(QColor(self.led['colors'][self.zone]),self,'Цвет RGB',QColorDialog.ColorDialogOption.DontUseNativeDialog)
+        c=QColorDialog.getColor(QColor(self.led['colors'][self.zone]),self,tr('Цвет RGB'),QColorDialog.ColorDialogOption.DontUseNativeDialog)
         if c.isValid():self.setColor(c)
     def hexEdited(self,v):
         v=v.lstrip('#')
@@ -1412,7 +1431,7 @@ class Window(QWidget):
             if isinstance(o,Btn) and o.style=='zone':o.update()
         self.update()
     def title(self,d):
-        if d.get('other'):return d['name'] or 'Неизвестная мышь'
+        if d.get('other'):return d['name'] or tr('Неизвестная мышь')
         if d.get('photo') and ('receiver' in d['name'].lower() or d['name'].lower() in ('logitech usb mouse','logitech mouse','logitech usb optical mouse')):
             return d['photo']['name']
         t=d['name'].replace('Logitech ','').replace(' Gaming Mouse','').replace('Gaming Mouse ','').replace(' Mouse','')
@@ -1427,7 +1446,7 @@ class Window(QWidget):
         if getattr(self,'polling',False):
             e.ignore();QTimer.singleShot(100,self.close);return
         if not self.discard():e.ignore();return
-        if self.drafts and not self.prompt('Черновики','Удалить правки для отключённых устройств и выйти?'):e.ignore()
+        if self.drafts and not self.prompt(tr('Черновики'),tr('Удалить правки для отключённых устройств и выйти?')):e.ignore()
     def event(self,e):
         if e.type()==QEvent.Type.KeyPress:
             if self.testStop and e.key()==Qt.Key.Key_Escape:self.testStop.set();return True
@@ -1674,7 +1693,7 @@ class Window(QWidget):
                 line(p,px,py,edge,y if x else y-15,col,1.35)
                 circle(p,px,py,4.0,cs[n],col,1.5)
                 circle(p,x-47,y,6,cs[n],'#A1AAB4',.9)
-                txt(p,rect(x-34,y-18,104,36),['Левая','Центр','Правая'][n],18,600 if active else 500,FG if active else MUT)
+                txt(p,rect(x-34,y-18,104,36),[tr('Левая'),tr('Центр'),tr('Правая')][n],18,600 if active else 500,FG if active else MUT)
         if self.hoverZone>=0 and self.selectZone:
             z=self.hoverZone
             x,y=[(-137,724),(0,844),(137,724)][z]
@@ -1695,7 +1714,7 @@ class Window(QWidget):
             line(p,44,96,w-44,96,'#22242A',1)
             marker=self.markers.get('nav')
             if marker is not None:
-                span=QFontMetricsF(font(19,600)).horizontalAdvance(('Сенсор','Кнопки','Подсветка')[self.tab])
+                span=QFontMetricsF(font(19,600)).horizontalAdvance((tr('Сенсор'),tr('Кнопки'),tr('Подсветка'))[self.tab])
                 box(p,rect(w/2+marker-span/2,92,span,3),A,None,1.5)
         if e.rect().bottom()>=98*s and e.rect().left()<self.stageWidth:
             self.previewLayer(p,stage,h,top)
@@ -1703,7 +1722,7 @@ class Window(QWidget):
                 p.save();p.translate(0,98);self.drawSnow(p,stage,h-98,self.snowClock.elapsed()/1000);p.restore()
         p.save();p.translate(0,top)
         if self.status or self.busy or self.diff():
-            msg=self.status or ('Подключение…' if self.busy else 'Изменения не применены')
+            msg=self.status or (tr('Подключение…') if self.busy else tr('Изменения не применены'))
             txt(p,rect(12,969,stage-24,38),msg,16,500,A if self.status else MUT,Qt.AlignmentFlag.AlignCenter)
         if e.rect().right() < self.right-12*s:
             p.restore();p.end();return
@@ -1968,6 +1987,10 @@ def main():
     if '--restore' in sys.argv:return
     app=QApplication(sys.argv);app.setApplicationName('Micaform');app.setDesktopFileName('micaform')
     app.setStyle('Fusion');app.setFont(font(15))
+    QLocale.setDefault(QLocale(i18n.LANG))
+    translator=QTranslator(app)
+    if translator.load('qtbase_'+i18n.LANG,QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        app.installTranslator(translator)
     pal=QPalette()
     for role,c in [('Window','#1E2226'),('WindowText',FG),('Base','#17191D'),('Text',FG),('Button','#30363C'),('ButtonText',FG),('Highlight',A),('HighlightedText','#081921'),('ToolTipBase','#252A30'),('ToolTipText',FG)]:
         pal.setColor(getattr(QPalette.ColorRole,role),QColor(c))

@@ -3,13 +3,13 @@
 <h1 align="center">Micaform</h1>
 <p align="center">Configure Logitech mice on Linux</p>
 <p align="center">
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1.rpm"><img src="docs/RPM.svg" alt="Download RPM"></a>
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform_0.0.1-1_all.deb"><img src="docs/DEB.svg" alt="Download DEB"></a>
-<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform-0.0.1-1-any.pkg.tar.zst"><img src="docs/PKG.svg" alt="Download PKG"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-0.0.2.rpm"><img src="docs/RPM.svg" alt="Download RPM"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/micaform_0.0.2-1_all.deb"><img src="docs/DEB.svg" alt="Download DEB"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/micaform-0.0.2-1-any.pkg.tar.zst"><img src="docs/PKG.svg" alt="Download PKG"></a>
 </p>
-<p align="center"><a href="https://github.com/pyanlab/micaform/releases/tag/v0.0.1-beta.1">All downloads · 0.0.1</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-Arch-0.0.1.tar.gz">PKGBUILD</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1-SHA256SUMS">SHA256</a></p>
+<p align="center"><a href="https://github.com/pyanlab/micaform/releases/tag/v0.0.2">All downloads · 0.0.2</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-Arch-0.0.2.tar.gz">PKGBUILD</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.2/Micaform-0.0.2-SHA256SUMS">SHA256</a></p>
 
-Preview of the English interface in 0.0.2. The public 0.0.1 build is in Russian.
+Choose English, Russian or System in Settings → Language. Restart the app to apply.
 
 ![Lighting, button mapping and DPI on a simulated G102 LIGHTSYNC](docs/demo.gif)
 
@@ -21,9 +21,9 @@ Download one package above. Run the matching command from your downloads folder.
 
 | Linux | Command |
 | --- | --- |
-| Fedora | `sudo dnf install ./Micaform-0.0.1.rpm` |
-| Debian / Ubuntu | `sudo apt install ./micaform_0.0.1-1_all.deb` |
-| Arch Linux | `sudo pacman -U ./micaform-0.0.1-1-any.pkg.tar.zst` |
+| Fedora | `sudo dnf install ./Micaform-0.0.2.rpm` |
+| Debian / Ubuntu | `sudo apt install ./micaform_0.0.2-1_all.deb` |
+| Arch Linux | `sudo pacman -U ./micaform-0.0.2-1-any.pkg.tar.zst` |
 
 After the first installation, reconnect your USB mouse and open Micaform from the applications menu. Select a device, change a setting and click **Apply** (Применить). To undo a change, open **Profiles** (Профили) and select a backup.
 
@@ -33,8 +33,8 @@ After the first installation, reconnect your USB mouse and open Micaform from th
 Install `base-devel`, download the PKGBUILD archive above and run these commands as a regular user.
 
 ```sh
-tar -xzf Micaform-Arch-0.0.1.tar.gz
-cd Micaform-Arch-0.0.1
+tar -xzf Micaform-Arch-0.0.2.tar.gz
+cd Micaform-Arch-0.0.2
 makepkg -si
 ```
 

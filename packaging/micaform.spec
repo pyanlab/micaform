@@ -1,5 +1,5 @@
 Name: micaform
-Version: 0.0.1
+Version: 0.0.2
 Epoch: 1
 Release: 1%{?dist}
 Summary: Micaform for Logitech mice
@@ -44,5 +44,5 @@ python3 -EsB check.py
 %{_datadir}/doc/micaform/
 
 %changelog
-* Mon Dec 28 2026 pyan404 - 1:0.0.1-1
-- Start public version numbering with version 0.0.1.
+* Mon Dec 28 2026 pyan404 - 1:0.0.2-1
+- Add English and Russian language selection.

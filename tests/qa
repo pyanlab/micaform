@@ -82,7 +82,7 @@ w.setpage(0,1)
 for i,(_,_,x,y) in enumerate(BUTTON_POINTS):assert w.hitButton(point(x,y))==i
 w.setpage(2)
 def switch_snow():
- next(b for b,*_ in w.widgets if isinstance(b,Btn) and b.text()=='Снег в меню').click()
+ next(b for b,*_ in w.widgets if isinstance(b,Btn) and b.text()==tr('Снег в меню')).click()
 assert w.snowTimer.isActive()
 switch_snow()
 assert not w.snowTimer.isActive() and not readconfig()['menu_snow']
@@ -116,7 +116,7 @@ w.export_file()
 assert Path(f).is_file()
 w.cancel();w.import_file();snap()
 assert w.data['dpi']==800 and current['dpi']==1650 and len(writes)==1
-assert w.label!='Рабочий стол'
+assert w.label!=tr('Рабочий стол')
 w.apply();wait_idle();snap()
 assert current['dpi']==800 and current['buttons'][3]==[3,30]
 w.setpage(1);snap()
@@ -169,7 +169,7 @@ w.setpage(0,1)
 assert not w.targets[0].isEnabled()
 assert w.targets[3].isEnabled()
 w.data['buttons'][0]=[0,0]
-w.apply();assert errors and 'левую кнопку' in errors.pop() and len(writes)==3
+w.apply();assert errors and tr('Оставьте хотя бы одну левую кнопку.') in errors.pop() and len(writes)==3
 w.cancel()
 w.setpage(0,0)
 def match():

@@ -61,14 +61,14 @@ class Driver(unittest.TestCase):
     def test_rollback(self):
         for slot in (0,1):
             h=Memory();h.fail=slot;previous=deepcopy(h.mem)
-            with self.assertRaisesRegex(IOError,'Исходный профиль восстановлен'):
+            with self.assertRaisesRegex(IOError,'Исходный профиль восстановлен|Original profile restored'):
                 h.commit_profile(self.base,self.edit,self.fields)
             self.assertEqual(h.mem,previous)
             self.assertEqual((h.slot,h.stage,h.sensor()),(257,2,1600))
     def test_user_rollback(self):
         h=self.h;h.commit_profile(self.base,self.edit,self.fields)
         previous=deepcopy(h.mem);h.fail=1
-        with self.assertRaisesRegex(IOError,'Исходный профиль восстановлен'):
+        with self.assertRaisesRegex(IOError,'Исходный профиль восстановлен|Original profile restored'):
             h.commit_profile(self.edit,self.base,self.fields)
         self.assertEqual(h.mem,previous);self.assertEqual(h.sensor(),2450)
     def test_invalid(self):

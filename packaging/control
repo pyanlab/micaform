@@ -1,5 +1,5 @@
 Package: micaform
-Version: 1:0.0.1-1
+Version: 1:0.0.2-1
 Architecture: all
 Provides: nexus-mouse
 Conflicts: nexus-mouse
