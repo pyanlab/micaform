@@ -1000,7 +1000,7 @@ class Window(QWidget):
         self.button(42,741,199,51,'Инспектор',self.inspect_device)
         self.button(253,741,199,51,'Обновить',self.reload)
         if self.cap.get('note'):self.button(42,814,410,48,'Ошибка драйвера',lambda:self.alert(self.cap['note']))
-        self.note(890,'Micaform  0.0.1    ·    Автор  pyan404','Независимое приложение для Logitech')
+        self.note(890,'Micaform  0.0.1    ·    Linux','Независимое приложение для Logitech')
     def change(self,key,val):
         self.data[key]=val;self.rebuild()
     def sensitivity(self):

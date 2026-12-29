@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="44" viewBox="0 0 212 44">
+<title>Debian / Ubuntu · DEB</title>
+<rect width="212" height="44" rx="11" fill="#c6e4ff"/>
+<path d="M22 13v12m-5-5 5 5 5-5m-12 7v3h14v-3" stroke="#122d46" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"/>
+<text x="40" y="27" font-family="DejaVu Sans,sans-serif" font-size="14" font-weight="600" fill="#112639">Debian / Ubuntu</text>
+<text x="199" y="26" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="11" fill="#2f526e">DEB</text>
+</svg>

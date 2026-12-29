@@ -45,4 +45,4 @@ python3 -EsB check.py
 
 %changelog
 * Mon Dec 28 2026 pyan404 - 1:0.0.1-1
-- Start public version numbering with the Winter Beta.
+- Start public version numbering with version 0.0.1.

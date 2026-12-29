@@ -1,23 +1,36 @@
+<p align="center"><b>English</b> &nbsp; / &nbsp; <a href="README.ru.md">Русский</a></p>
 <p align="center"><img src="source/micaform.svg" width="72" alt=""></p>
 <h1 align="center">Micaform</h1>
-<p align="center">Настройка мышей Logitech в Linux<br>0.0.1 · Winter Beta · pyan404</p>
+<p align="center">Configure Logitech mice on Linux</p>
+<p align="center">
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1.rpm"><img src="docs/RPM.svg" alt="Download RPM"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform_0.0.1-1_all.deb"><img src="docs/DEB.svg" alt="Download DEB"></a>
+<a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/micaform-0.0.1-1-any.pkg.tar.zst"><img src="docs/PKG.svg" alt="Download PKG"></a>
+</p>
+<p align="center"><a href="https://github.com/pyanlab/micaform/releases/tag/v0.0.1-beta.1">All downloads · 0.0.1</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-Arch-0.0.1.tar.gz">PKGBUILD</a> &nbsp; / &nbsp; <a href="https://github.com/pyanlab/micaform/releases/download/v0.0.1-beta.1/Micaform-0.0.1-SHA256SUMS">SHA256</a></p>
 
-![Настройка подсветки G102 LIGHTSYNC в Micaform](docs/Light.png)
+Preview of the English interface in 0.0.2. The public 0.0.1 build is in Russian.
 
-В Micaform можно менять чувствительность, назначать действия на кнопки и настраивать подсветку. Для G102 LIGHTSYNC предусмотрен прямой доступ через HID++. Для других моделей набор настроек зависит от ratbagd и самой мыши.
+![Lighting, button mapping and DPI on a simulated G102 LIGHTSYNC](docs/demo.gif)
 
-**[Установка и ограничения](RELEASE.md) · [Руководство](packaging/README.ru) · [Лицензия](LICENSE)**
+Micaform talks directly to the **G102 LIGHTSYNC** over HID++. For other Logitech mice, available controls depend on the device and its support in ratbagd.
 
-## Первые шаги
+## Install
 
-1. Откройте **Releases → Micaform 0.0.1 · Winter Beta → Assets** и скачайте пакет для своей системы. Для Fedora нужен RPM, для Debian и Ubuntu — DEB, для Arch — пакет `.pkg.tar.zst` или архив с PKGBUILD. Команды установки есть в [описании выпуска](RELEASE.md).
-2. После первой установки переподключите мышь и откройте Micaform из меню приложений. Запускайте интерфейс от обычного пользователя.
-3. Выберите мышь, измените один параметр и нажмите «Применить». Перед записью Micaform создаст резервную копию. Вернуться к ней можно в «Профилях».
+Download one package above. Run the matching command from your downloads folder.
+
+| Linux | Command |
+| --- | --- |
+| Fedora | `sudo dnf install ./Micaform-0.0.1.rpm` |
+| Debian / Ubuntu | `sudo apt install ./micaform_0.0.1-1_all.deb` |
+| Arch Linux | `sudo pacman -U ./micaform-0.0.1-1-any.pkg.tar.zst` |
+
+After the first installation, reconnect your USB mouse and open Micaform from the applications menu. Select a device, change a setting and click **Apply** (Применить). To undo a change, open **Profiles** (Профили) and select a backup.
 
 <details>
-<summary>Сборка из PKGBUILD на Arch Linux</summary>
+<summary>Build from the Arch PKGBUILD</summary>
 
-Понадобятся `base-devel` и архив `Micaform-Arch-0.0.1.tar.gz` из Assets. Запускайте makepkg от обычного пользователя.
+Install `base-devel`, download the PKGBUILD archive above and run these commands as a regular user.
 
 ```sh
 tar -xzf Micaform-Arch-0.0.1.tar.gz
@@ -27,58 +40,45 @@ makepkg -si
 
 </details>
 
-## Что можно настроить
+## Controls
 
-| Раздел | Возможности |
+| Panel | What you can do |
 | --- | --- |
-| [Сенсор](docs/DPI.png) | Ступени DPI, частота опроса и расчёт чувствительности по замерам двух сенсоров |
-| [Кнопки](docs/Keys.png) | Переназначение доступных кнопок мыши |
-| [Подсветка](docs/Light.png) | Эффекты, яркость, выбор зон и цвет для каждого DPI на G102 |
-| [Профили](docs/Profiles.png) | Перенос настроек в файле `.mica` между мышами одной модели и до десяти резервных копий |
-| [Настройки](docs/Settings.png) | Инспектор устройства, восстановление подсветки при входе и переключатели анимаций |
+| [Sensor](docs/DPI.png) | Set DPI stages and polling rate. Match sensitivity using measurements from two sensors. |
+| [Buttons](docs/Keys.png) | Remap supported buttons while retaining a left click. |
+| [Lighting](docs/Light.png) | Set brightness, effects and individual zones. On G102, assign colors to DPI stages. |
+| [Profiles](docs/Profiles.png) | Share a `.mica` file with another mouse of the same model. Keep up to ten backups per device. |
+| [Settings](docs/Settings.png) | Inspect device capabilities, restore lighting at login and toggle animations. |
 
-<details>
-<summary>Скриншоты интерфейса с тестовым профилем G102</summary>
+## Compatibility
 
-| Сенсор | Кнопки |
-| --- | --- |
-| ![Настройка DPI](docs/DPI.png) | ![Назначение кнопок](docs/Keys.png) |
-| **Профили** | **Настройки** |
-| ![Профили мыши](docs/Profiles.png) | ![Инспектор и настройки](docs/Settings.png) |
+Packages were checked on Fedora 45 and in isolated Debian 13, Ubuntu 24.04 and Arch Linux environments. The demo uses a simulated G102. The catalog contains 104 device previews. Hardware support varies by model.
 
-</details>
+**Known issue.** Red can look pink on a G102 when all three lighting zones are active. A USB request for lighting capabilities can also time out.
 
-## Совместимость
+[Report an issue](https://github.com/pyanlab/micaform/issues/new/choose) with your mouse model, connection type, Linux distribution and steps to reproduce. Leave out serial numbers and personal configuration files.
 
-Пакеты проверялись на Fedora 45 и в изолированных системах Debian 13, Ubuntu 24.04 и Arch Linux. На других дистрибутивах возможны отличия в зависимостях и правилах доступа к устройству.
+## Build and test
 
-В каталоге 104 записи с изображениями. Перечень изображений не гарантирует поддержку всех функций на каждой модели.
-
-**Ограничение беты.** На G102 при одновременном включении трёх зон красный может выглядеть розовым. Если важен точный оттенок, сначала проверьте его на одной зоне.
-
-Для сообщения об ошибке откройте **Issues**. Укажите модель, способ подключения, версию системы и шаги для воспроизведения. Не прикладывайте серийный номер и полный файл настроек.
-
-## Сборка и тесты
-
-Понадобятся Python 3.10 или новее, системные модули dbus, pyudev и PySide6 (или PyQt6), Qt 6 с поддержкой SVG, Bash, GNU tar, gzip, desktop-file-utils и зависимости для выбранного пакета. Они перечислены в [спецификации RPM](packaging/micaform.spec), [описании DEB](packaging/control) и [шаблоне PKGBUILD](packaging/pk.template).
+Use Python 3.10+, dbus, pyudev, PySide6 or PyQt6, Qt 6 SVG support, Bash, GNU tar, gzip and desktop-file-utils. See the [RPM spec](packaging/micaform.spec), [Debian control file](packaging/control) or [PKGBUILD template](packaging/pk.template) for distribution dependencies.
 
 ```sh
 ./test.sh
 python3 -EsB source/app.py
 ```
 
-Первая команда выполняет проверки на имитаторах без записи на реальную мышь. Вторая открывает обычное приложение. Для прямого доступа к G102 необходимо правило udev из пакета.
+The tests use simulated devices. The second command opens the application. Direct G102 access requires the packaged [udev rule](packaging/69-nexus-mouse.rules). Run the interface as a regular user.
 
-Собирайте без root на соответствующей системе. Результат появится в `dist/`.
-
-| Система | Инструменты сборки | Команда |
+| System | Build tool | Command |
 | --- | --- | --- |
 | Fedora | rpm-build | `./package.sh rpm` |
-| Debian, Ubuntu | dpkg-dev | `./package.sh deb` |
+| Debian / Ubuntu | dpkg-dev | `./package.sh deb` |
 | Arch Linux | base-devel | `./package.sh arch` |
 
-## Автор и материалы
+Build on the target distribution. Packages appear in `dist/`.
 
-Автор — **pyan404**. Исходный код и документация Micaform распространяются по [лицензии MIT](LICENSE). Шрифт Onest распространяется по [SIL OFL 1.1](source/Onest-OFL.txt). [Сторонние материалы](packaging/NOTICE).
+## License
 
-Micaform — независимый проект. Logitech не участвует в его разработке.
+[MIT](LICENSE) for code and documentation · [Onest, SIL OFL 1.1](source/Onest-OFL.txt) · [Third-party notices](packaging/NOTICE)
+
+Micaform is an independent project unaffiliated with Logitech.
